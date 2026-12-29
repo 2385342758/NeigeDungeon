@@ -1,0 +1,70 @@
+# 指定回声石室地图。
+template: ruins
+# 每局的并发限制、准入条件与门票。
+policy:
+  # 同一玩法最多同时有两局，库存不计入。
+  max-instances: 2
+  # 队员均需通过 NeigeItems 的准入检查。
+  entry-condition: "player.getFoodLevel() >= 6"
+  # 每人扣两张未改名的纸，可以分散在多个储物格。
+  ticket:
+    # 在组队菜单和缺票提示中显示。
+    name: 纸
+    # 总扣除数量。
+    amount: 2
+    # 每一叠候选物品都要通过 NeigeEngine 条件。
+    item-condition:
+      # 物品材质。
+      material: PAPER
+      # 排除改名的纸。
+      components:
+        # 检查自定义名称组件。
+        'minecraft:custom_name':
+          # 要求不存在。
+          exists: false
+# 只有成功入场的成员开始挑战。
+challenge:
+  # 允许单人或两人。
+  max-players: 2
+  # 挑战限时，单位秒。
+  timeout-seconds: 180
+  # 出口 X。
+  finish-x: 212
+  # 出口 Y。
+  finish-y: 66
+  # 出口 Z。
+  finish-z: 204
+  # 由 NeigeItems 发放通关奖励。
+  reward-actions: ["give-exp: 6"]
+# 每局独立记录进度。
+numbers:
+  # 守卫死亡后置一。
+  cleared: 0
+# 通过 NeigeItems 检查击杀进度。
+finish-condition: "numbers.get('cleared') == 1"
+# 守卫只在入场后生成。
+waves:
+  # 第一室一只守卫。
+  guard:
+    # 使用开源 NeigeMobs。
+    provider: neigemobs
+    # 已注册的生物定义。
+    type: dungeon:echo_guard
+    # 本关卡的显示名。
+    name: 石室守卫
+    # 持票区块内的安全位置。
+    positions: [[200, 66, 204]]
+# 局内事件。
+events:
+  # 由开场触发守卫波次。
+  begin:
+    # 全员进入后触发。
+    trigger: start
+    # 使用 NeigeItems 动作。
+    actions: ["nd-wave: guard"]
+  # 击败本局的守卫后才开放出口。
+  unlocked:
+    # 按所属波次判定。
+    trigger: slay guard
+    # 设置实例独立的击杀进度。
+    actions: ["nd-set: cleared 1"]

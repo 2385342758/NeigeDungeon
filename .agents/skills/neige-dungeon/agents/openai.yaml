@@ -1,0 +1,8 @@
+# 在支持项目 Skill 的客户端中显示入口。
+interface:
+  # 项目名称。
+  display_name: "NeigeDungeon"
+  # 用于技能列表的用途简述。
+  short_description: "配置双版本 Paper 地牢、关卡、队伍和奖励，核对地图及发布流程"
+  # 首次调用时提供的示例任务。
+  default_prompt: "Use $neige-dungeon to build a two-player challenge on the demo map and show how to verify entry and rewards."

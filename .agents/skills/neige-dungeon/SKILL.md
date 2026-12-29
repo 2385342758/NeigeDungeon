@@ -1,0 +1,24 @@
+---
+name: neige-dungeon
+description: Configure and troubleshoot NeigeDungeon on Paper 1.20.1 or 26.3. Use for 副本地图、关卡、组队、门票、战斗、结算、编辑发布 and NeigeDungeon API integrations.
+---
+
+# NeigeDungeon 1.0.0
+
+根据用户语言回答。Use the matching [中文手册](../../../docs/README.md) or [English manual](../../../docs/README.en.md). Start with the installed Paper build and the desired player journey. If a map or encounter already exists, use its actual IDs, coordinates and rules.
+
+- Paper 1.20.1 #117 / Java 17 or Paper 26.3 #277 / Java 25. Require NeigeItems and NeigeEngine on Paper. For menus check the engine mod. Vanilla users can use commands.
+- 地图 ID 对应 `dungeons/`。玩法 ID 对应 `encounters/`。`template` connects them. Keep `challenge`, `policy` and events together. `/nd start` takes an encounter. `/nd create` takes a map.
+- Prefer a working example with the smallest necessary change. Give exact destination paths, any dependent definitions, reload order, a positive check and one rejection or recovery check. Distinguish a complete file from a merge fragment. Preserve unrelated settings.
+- 优先使用已有动作、条件、物品规则和命名组。Use NeigeItems conditions for admission and NeigeItems Actions for behavior. Treat user-controlled text as data. Prefer built-in counters and timelines over polling scripts. Never grant temporary operator rights.
+
+## 按任务查阅 / Choose a reference
+
+| 任务 / Task | Reference |
+| --- | --- |
+| 安装、地图、示例、预备池 / Installation, map bounds and reserves | [Maps](references/maps.md) |
+| 配置、组队、门票、回收 / Configuration, parties, items and recovery | [Operations](references/operations.md) |
+| 关卡、战斗、脚本与引导 / Encounters, combat, actions and guides | [Encounters](references/encounters.md) |
+| 制作、发布、接入与排障 / Editing, publishing, integration and diagnosis | [Publication](references/publication.md) |
+
+静态检查可在仓库根目录运行 `python -B .agents/skills/neige-dungeon/scripts/check_sources.py`. It checks the manual, source references and example coverage. It does not run Paper or prove gameplay. Report what was actually verified.

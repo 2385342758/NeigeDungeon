@@ -1,0 +1,76 @@
+# 插件名。
+name: ${name}
+# 构建版本。
+version: '${version}'
+# 服务端入口。
+main: ${main}
+# 目标 Paper API。
+api-version: '${api}'
+# 仅使用 Paper 主线程模型。
+folia-supported: false
+# 等主世界就绪再预热。
+load: POSTWORLD
+# NeigeItems 提供动作和条件，NeigeEngine 提供物品匹配与界面。
+depend: [NeigeItems, NeigeEngine]
+# 变量和怪物按需接入。
+softdepend: [PlaceholderAPI, NeigeMobs]
+# 副本指令。
+commands:
+  # 管理和进出实例。
+  neigedungeon:
+    # 命令描述。
+    description: 管理一次性地牢副本
+    # 简写。
+    aliases: [nd]
+    # 参数说明。
+    usage: /nd help
+# 权限节点。
+permissions:
+  # 管理模板和实例，进入指定实例。
+  neigedungeon.admin:
+    # 默认仅 OP。
+    default: op
+  # 完整编辑权限，包含服务端脚本及导入发布。
+  neigedungeon.edit:
+    # 默认仅 OP。
+    default: op
+    # 以下权限也可单独授予。
+    children:
+      # 查看草稿及只读检查。
+      neigedungeon.edit.view: true
+      # 修改位置、布局及普通方块。
+      neigedungeon.edit.layout: true
+      # 编写脚本、奖励、关卡对象并读取旧版本。
+      neigedungeon.edit.script: true
+      # 发布当前玩法。
+      neigedungeon.edit.publish: true
+      # 读取本机导入目录和发布新地形。
+      neigedungeon.edit.terrain: true
+  # 玩家可组队、发起已配置的挑战、查看状态与离开副本。
+  neigedungeon.use:
+    # 默认所有玩家。
+    default: true
+  # 打开组队菜单。
+  neigedungeon.menu:
+    # 默认所有玩家，仍需基础使用权限。
+    default: true
+  # 组队与管理邀请。
+  neigedungeon.team:
+    # 默认所有玩家，仍需基础使用权限。
+    default: true
+  # 发送队伍消息。
+  neigedungeon.chat:
+    # 默认所有玩家，仍需基础使用权限。
+    default: true
+  # 参加挑战和排队。
+  neigedungeon.start:
+    # 默认所有玩家，仍需基础使用权限。
+    default: true
+  # 触发当前关卡明确声明的口令。
+  neigedungeon.trigger:
+    # 默认所有玩家，仍需基础使用权限。
+    default: true
+  # 使用自己的复活次数。
+  neigedungeon.revive:
+    # 默认所有玩家，仍需基础使用权限。
+    default: true

@@ -1,0 +1,8 @@
+# 首次公开发行。
+initial-release:
+  # 对应的插件版本。
+  version: "1.0.0"
+  # 首次安装说明。
+  summary: "按 Paper 构建选择对应的服务端插件。首次安装无需手动迁移。"
+  # 首次安装无需手动调整配置。
+  critical: false

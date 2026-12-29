@@ -1,0 +1,6 @@
+# 回声石室的入场券。
+echo-pass:
+  # 外观材质，验票按 NeigeItems ID。
+  material: PAPER
+  # 显示名不参与验票。
+  name: 回声通行券

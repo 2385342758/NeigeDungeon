@@ -1,0 +1,19 @@
+.main { width: min(1180px, 94%); margin: 2.5rem auto 4rem; }
+.hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: 3rem; align-items: center; padding: clamp(1.6rem, 4vw, 3.6rem); background: #0b202c; color: #ecf9f7; border-radius: 1rem; }
+.label, .routes span { font: 600 .82rem var(--ifm-font-family-monospace); letter-spacing: .08em; }
+.label { color: #ffcd72; }
+.hero h1 { font-size: clamp(1.7rem, 4.6vw, 3.8rem); letter-spacing: -.045em; margin: 1rem 0; }
+.hero p { color: #c2d9de; max-width: 33rem; line-height: 1.8; }
+.buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.6rem; }
+.buttons a { color: #71e2cf; font-weight: 600; }
+.buttons a:first-child { background: #71e2cf; border-color: transparent; color: #0b202c; }
+.buttons a:first-child:hover { background: #9af5e2; }
+.screen { width: 100%; border-radius: .5rem; box-shadow: 0 14px 40px #04131c80; }
+.routes { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2.5rem; }
+.routes a { padding: 1rem .25rem; color: inherit; border-top: 1px solid var(--ifm-color-emphasis-300); text-decoration: none; }
+.routes a:hover { border-color: var(--ifm-color-primary); }
+.routes h2 { font-size: 1.25rem; margin: .45rem 0; }
+.routes span, .routes a:hover h2 { color: var(--ifm-color-primary); }
+.routes p { margin: 0; color: var(--ifm-color-emphasis-700); }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 2rem; } .routes { grid-template-columns: 1fr 1fr; } .main { margin-top: 1rem; } }
+@media (max-width: 600px) { .routes { grid-template-columns: 1fr; } }

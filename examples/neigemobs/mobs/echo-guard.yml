@@ -1,0 +1,8 @@
+# 回声石室守卫的定义 ID。
+dungeon:echo_guard:
+  # 以尸壳作为实体基类。
+  type: husk
+  # 守卫属性。
+  params:
+    # 波次省略 health 时保留此生命值上限。
+    max-health: 36

@@ -1,0 +1,8 @@
+{
+  "sidebar.manual.category.开始使用": {"message": "Getting started"},
+  "sidebar.manual.category.地图与组队": {"message": "Maps and parties"},
+  "sidebar.manual.category.编写关卡": {"message": "Building encounters"},
+  "sidebar.manual.category.编辑与接入": {"message": "Editor and integrations"},
+  "sidebar.manual.category.维护": {"message": "Maintenance"},
+  "sidebar.manual.category.示例原文": {"message": "Example files"}
+}

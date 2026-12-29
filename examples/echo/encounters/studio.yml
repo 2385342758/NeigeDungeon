@@ -1,0 +1,73 @@
+# 使用回声石室的标准地图。
+template: ruins
+# 准入规则。
+policy:
+  # 每位玩家至少需要十点饥饿值。
+  entry-condition: 'player.getFoodLevel() >= 10'
+# 走到东侧出口领取经验。
+challenge:
+  # 全员入场后的时限，单位秒。
+  timeout-seconds: 300
+  # 出口脚部方块 X。
+  finish-x: 212
+  # 出口脚部方块 Y。
+  finish-y: 66
+  # 出口脚部方块 Z。
+  finish-z: 204
+  # 逐人执行的奖励。
+  reward-actions:
+    - 'give-exp: 6'
+# 击败守卫后开放出口。
+finish-condition: "numbers.get('stage') == 2"
+# 本局计数。
+numbers:
+  # 守卫出现前的进度。
+  stage: 0
+# 守卫位置。
+waves:
+  # 单人或小队共用一只守卫。
+  guard:
+    # 使用 NeigeMobs。
+    provider: neigemobs
+    # 守卫定义名。
+    type: dungeon:echo_guard
+    # 局内显示名。
+    name: 石室守卫
+    # 入口西侧的脚部坐标。
+    positions: [[200, 66, 204]]
+# 入口附近的投递位置。
+regions:
+  # 地面上方一格。
+  tile: [[204, 66, 204], [204, 66, 204]]
+# 可在编辑面板中改动的支线。
+deliveries:
+  # 不影响通关的物品投递。
+  trial:
+    # 物品需要落入的区域。
+    region: tile
+    # 只检查材质。
+    item-condition:
+      # 投递普通纸张。
+      material: PAPER
+    # 需要一张。
+    amount: 1
+    # 为队伍显示结果。
+    actions:
+      - 'nd-broadcast: 已收到信纸。'
+# 用两个事件控制进度。
+events:
+  # 全员入场。
+  begin:
+    # 进入运行阶段。
+    trigger: start
+    # 修改进度并生成守卫。
+    actions:
+      - 'nd-set: stage 1'
+      - 'nd-wave: guard'
+  # 成员击杀守卫。
+  secured:
+    # 只接受本局的有效击杀。
+    trigger: slay guard
+    # 开放出口。
+    actions:
+      - 'nd-set: stage 2'

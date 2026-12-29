@@ -1,0 +1,12 @@
+# 点灯试炼可选的 NeigeItems 门票，供本插件的玩法通过 rule 引用。
+zenith-pass:
+  # 读取自定义数据中的 NeigeItems 物品编号。
+  nbt:
+    # 仅匹配编号完全相同的票据。
+    'NeigeItems`id': 'equals: zenith-pass'
+# 可用作禁用物品的命名条件。
+travel-items:
+  # 按材质判断。
+  material:
+    # 任一项命中即符合条件。
+    any: [ENDER_PEARL, CHORUS_FRUIT]

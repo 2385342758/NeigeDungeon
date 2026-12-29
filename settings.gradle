@@ -1,0 +1,2 @@
+rootProject.name = 'NeigeDungeon'
+include 'common', 'server-plugin', 'server-1201'

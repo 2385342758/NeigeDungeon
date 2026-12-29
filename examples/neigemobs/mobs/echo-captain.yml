@@ -1,0 +1,8 @@
+# 回声石室的执斧队长。
+dungeon:echo_captain:
+  # 使用卫道士实体。
+  type: vindicator
+  # 队长的基础属性。
+  params:
+    # 使用独立生命值辨认定义。
+    max-health: 48

@@ -1,0 +1,49 @@
+def legacy = project.name == 'server-1201'
+def mc = legacy ? '1.20.1' : minecraft_version
+def paper = legacy ? new File(rootProject.legacy_root, 'paper') : new File(rootProject.modern_root, 'paper-resource-server')
+def serverJar = new File(paper, "versions/${mc}/paper-${mc}.jar")
+def engine = new File(paper, 'plugins/NeigeEngine.jar')
+def mobs = new File(paper, 'plugins/NeigeMobs.jar')
+def papi = new File(rootProject.file(platform_root), 'PlaceholderAPI-2.11.6.jar')
+
+repositories {
+    maven {
+        url = 'https://r.irepo.space/maven/'
+        content {
+            includeGroup 'pers.neige.colonel'
+            includeGroup 'pers.neige.neigeitems'
+        }
+    }
+}
+configurations {
+    colonel
+    compileOnly.extendsFrom colonel
+}
+
+dependencies {
+    colonel 'pers.neige.colonel:colonel-common:1.0.13'
+    colonel 'org.neosearch.stringsearcher:multiple-string-searcher:0.1.1'
+    compileOnly 'pers.neige.neigeitems:NeigeItems:1.22.2'
+    compileOnly files(serverJar, engine, mobs, papi)
+    compileOnly fileTree(dir: new File(paper, 'libraries'), include: '**/*.jar')
+}
+tasks.named('compileJava') {
+    doFirst {
+        [serverJar, engine, mobs, papi].each { lib ->
+            if (!lib.isFile()) throw new GradleException("缺少 ${lib}，请运行 python .github/scripts/prepare-platforms.py 或检查 -Pplatform_root。")
+        }
+    }
+}
+processResources {
+    def props = [name: rootProject.name, version: project.version, api: legacy ? '1.20' : minecraft_version,
+                 main: "${project.group}.NeigeDungeonPlugin".toString()]
+    inputs.properties(props)
+    filesMatching('plugin.yml') { expand(props) }
+}
+jar {
+    from({ configurations.colonel.collect { zipTree(it) } }) {
+        include 'pers/neige/colonel/**', 'org/neosearch/stringsearcher/**'
+    }
+    archiveBaseName = "NeigeDungeon-paper-${mc}"
+    if (!legacy) manifest { attributes('paperweight-mappings-namespace': 'mojang') }
+}

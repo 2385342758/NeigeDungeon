@@ -1,0 +1,20 @@
+# 回声石室地形。把同版的 r.0.0.mca 放入 templates/ruins/region。
+terrain: region
+# 西侧起始区块。
+min-x: 12
+# 北侧起始区块。
+min-z: 12
+# 东侧结束区块。
+max-x: 19
+# 南侧结束区块。
+max-z: 19
+# 首间石室的出生方块 X。
+spawn-x: 204
+# 出生脚部高度。
+spawn-y: 66
+# 出生方块 Z。
+spawn-z: 204
+# 按需创建世界，不保留预备实例。
+reserve: false
+# 保持全部 64 个区块实体走刻。
+entity-ticking-inset: 0

@@ -1,0 +1,648 @@
+# NeigeDungeon · /nd help 查看命令，/nd reload 整体校验并应用配置。
+# dungeons 配置地图，encounters 配置玩法和策略。调度、菜单和所有提示集中在这里。
+
+# 提示动作可用 <prefix> 引用，留空可隐藏前缀。
+prefix: '&8[&b地牢&8] &r'
+
+# 全服开本节流与预备区块预算。示例为每 20 刻启动 2 局，预备总额 1024 区块。
+dispatch:
+  # 所有挑战每批最多启动多少局，1 至 64，两个值同时为零时关闭限额
+  batch-size: 0
+  # 从该批首次占用地图开始计时，1 至 72000 个服务端刻
+  interval-ticks: 0
+  # 全服未领取世界预计保持加载的区块总上限，含邻区。0 表示沿用各地图配置，不另设上限。
+  reserve-chunk-limit: 0
+
+# NeigeEngine 队伍界面的文字，布局在引擎 gui/neigedungeon-party.yml。支持 & 颜色与从 {0} 开始的参数。
+menu:
+  # 排队位置。
+  queue: '{0} 排队中，当前第 {1} 位。/nd leave 可取消。'
+  # 挑战中状态。
+  lives: '剩余复活 {0} 次，倒下 {1} 人，离线 {2} 人。'
+  # 离线队员。
+  offline: '离线'
+  # 公开队伍和上限。
+  listing: '&b{0} 的队伍 · {1}/{2} · 左键申请'
+  # 开启招募按钮。
+  public: '&a公开招募'
+  # 关闭招募按钮。
+  private: '&e停止公开招募'
+  # 拒绝邀请按钮。
+  decline: '&c拒绝邀请'
+  # 申请处理按钮。
+  decide: '&a{0} · 左键同意，右键拒绝'
+  # 成员管理按钮。
+  manage: '&b{0} · 左键转让，右键移出'
+  # 确认队员提议。
+  confirm: '&a确认挑战 {0}'
+  # 菜单标题。
+  menu-title: '副本队伍 · 第 {0} 页'
+  # 队伍概览。
+  menu-team: '&b队伍 · {0} 人'
+  # 队长姓名。
+  captain: '&6队长  {0}'
+  # 队员姓名。
+  member: '&f队员  {0}'
+  # 创建队伍按钮。
+  create: '&a创建队伍'
+  # 接受邀请按钮。
+  accept: '&a加入 {0} 的队伍'
+  # 解散队伍按钮。
+  disband: '&c解散队伍'
+  # 退出队伍按钮。
+  leave: '&c退出队伍'
+  # 邀请按钮。
+  invite: '&a邀请 {0}'
+  # 开始挑战按钮。
+  play: '&b挑战 {0}'
+  # 非队长建议开本。
+  propose: '&b提议挑战 {0}'
+  # 玩法列表说明。
+  section: '选择副本'
+  # 单人状态标题。
+  solo: '独自冒险'
+  # 可挑战玩法页签。
+  trials: '副本'
+  # 公开队伍页签。
+  browse: '找队伍'
+  # 邀请玩家页签。
+  recruit: '邀请'
+  # 审核入队申请页签。
+  requests: '申请'
+  # 队员管理页签。
+  manage-team: '成员'
+  # 队长核对副本提议与开本参数。
+  show-offer: '查看提议'
+  # 列表中暂无可用内容时显示。
+  empty-list: '暂无可用条目'
+  # 免票提示。
+  free: '&7无需门票'
+  # 门票提示。
+  price: '&7每人 {0} × {1}'
+  # 取消排队按钮。
+  cancel: '&c取消排队'
+  # 复活按钮。
+  revive: '&a返回战斗'
+  # 上一页按钮。
+  previous: '&f上一页'
+  # 下一页按钮。
+  next: '&f下一页'
+  # 刷新按钮。
+  refresh: '&f刷新队伍'
+  # 本批无限额。
+  unlimited: 不限
+  # 实例列表中的挑战标记。
+  challenge: 挑战
+  # 未有可计算的平均耗时。
+  no-sample: 暂无
+  # 编辑面板的波次标签。
+  edit-waves: 波次
+  # 编辑面板的障碍标签。
+  edit-doors: 障碍
+  # 编辑面板的机关标签。
+  edit-interactions: 机关
+  # 编辑面板的事件标签。
+  edit-events: 事件
+  # 编辑面板的动作组标签。
+  edit-groups: 动作组
+  # 编辑面板的区域标签。
+  edit-regions: 区域
+  # 编辑面板的检查点标签。
+  edit-checkpoints: 检查点
+  # 编辑面板的整数标签。
+  edit-numbers: 整数
+  # 编辑面板的时间线标签。
+  edit-timelines: 时间线
+  # 编辑面板的显示标签。
+  edit-displays: 显示
+  # 编辑面板的方块标签。
+  edit-blocks: 方块
+  # 编辑面板的投递标签。
+  edit-deliveries: 投递
+  # 编辑面板的实体区标签。
+  edit-entity-zones: 实体区
+  # 编辑面板的已有标签。
+  edit-existing: 已有
+  # 编辑面板的新增标签。
+  edit-new: 新增
+  # 编辑面板的规则标签。
+  edit-rules: 规则
+  # 编辑面板的选点标签。
+  edit-pick: 选点
+  # 编辑面板的草稿标签。
+  edit-draft: 草稿
+  # 编辑面板的准入标签。
+  edit-entry: 准入
+  # 编辑面板的通关标签。
+  edit-finish: 通关
+  # 编辑面板的奖励标签。
+  edit-reward: 奖励
+  # 编辑面板的两角标签。
+  edit-corners: 两角
+  # 编辑面板的单点标签。
+  edit-position: 单点
+  # 编辑面板的取消选择标签。
+  edit-off: 取消选择
+  # 编辑面板的状态标签。
+  edit-info: 状态
+  # 编辑面板的检查标签。
+  edit-check: 检查
+  # 编辑面板的撤销标签。
+  edit-undo: 撤销
+  # 编辑面板的退出标签。
+  edit-cancel: 退出
+  # 编辑面板的条件标签。
+  edit-condition: 条件
+  # 编辑面板的删除标签。
+  edit-delete: 删除
+
+# 每个提示都是独立的 NeigeItems Actions 列表。删除一项恢复内置默认值，[] 静默。
+# <参数名> 从该次执行的上下文读取。玩家输入只能当作数据，勿拼入命令或脚本。
+# 例如可把 complete 改为以下两行动作。
+#   - 'tell-or-print: &a顺利通关！'
+#   - 'actionbar: &e已完成挑战'
+actions:
+  # NeigeEngine 客户端或队伍界面未就绪时提示命令。
+  menu-unavailable:
+    - 'tell-or-print: <prefix>&7队伍界面暂不可用，请检查客户端 NeigeEngine 和界面配置。可使用 &b/nd team help &7或 &b/nd start 玩法名&7。'
+  # 帮助页开头，缩写和参数说明。
+  help:
+    - 'tell-or-print: &6&lNeigeDungeon &8· &f地牢指令'
+    - 'tell-or-print: &b方括号表示参数，圆括号表示缩写，标有「可选」的参数可以省略。'
+    - 'tell-or-print: &7例如 &f/nd help &7也可以写作 &f/nd h'
+    - 'tell-or-print: &b你可以使用以下指令'
+  # 状态查询。
+  help-status:
+    - 'tell-or-print:   &b/nd status(st) &e查看版本和当前进度'
+  # 队伍入口。
+  help-menu:
+    - 'tell-or-print:   &b/nd menu(m) &e打开队伍与副本界面 &7需 NeigeEngine 客户端'
+  # 队伍指令入口。
+  help-team:
+    - 'tell-or-print:   &b/nd team(t) help &e查看招募、邀请和队长操作'
+  # 挑战指令。
+  help-start:
+    - 'tell-or-print:   &b/nd start(s) [玩法] [参数名=值 ... 可选] &e单人开本或发起组队挑战'
+  # 队伍频道。
+  help-chat:
+    - 'tell-or-print:   &b/nd chat(c) [消息] &e发送队伍消息'
+  # 口令事件。
+  help-trigger:
+    - 'tell-or-print:   &b/nd trigger [口令] &e触发当前关卡允许的事件'
+  # 自助复活。
+  help-revive:
+    - 'tell-or-print:   &b/nd revive(rv) &e消耗本局复活次数'
+  # 返程和取消排队始终可用。
+  help-safety:
+    - 'tell-or-print:   &b/nd leave(l) &e退出挑战、离开实例或取消排队'
+    - 'tell-or-print:   &b/nd recover &e重试返程或领取待退门票'
+  # 制作指令入口。
+  help-edit:
+    - 'tell-or-print:   &b/nd edit(e) help &e查看草稿编辑与发布指令'
+  # 导入指令入口。
+  help-import:
+    - 'tell-or-print:   &b/nd import help &e查看离线地图导入指令'
+  # 管理指令入口。
+  help-admin:
+    - 'tell-or-print:   &b/nd help admin &e查看实例管理、调试和重载指令'
+  # 帮助指令。
+  help-console:
+    - 'tell-or-print:   &b/nd help(h) &e查看可用指令'
+  # 组队指令，每行一条。
+  team-help:
+    - 'tell-or-print: &6队伍 &8· &7/nd team 可简写为 /nd t'
+    - 'tell-or-print:   &b/nd team menu &e打开队伍界面 &7需 NeigeEngine 客户端'
+    - 'tell-or-print:   &b/nd team info [队长 可选] &e查看自己或公开队伍的成员'
+    - 'tell-or-print:   &b/nd team create &e创建队伍'
+    - 'tell-or-print:   &b/nd team invite [玩家] &e邀请入队'
+    - 'tell-or-print:   &b/nd team accept [队长] &e接受邀请'
+    - 'tell-or-print:   &b/nd team decline [队长] &e拒绝邀请'
+    - 'tell-or-print:   &b/nd team public [人数上限 可选] &e公开招募'
+    - 'tell-or-print:   &b/nd team private &e停止招募'
+    - 'tell-or-print:   &b/nd team list [队长名片段 可选] &e查询公开队伍'
+    - 'tell-or-print:   &b/nd team apply [队长] &e申请加入'
+    - 'tell-or-print:   &b/nd team approve [玩家] &e同意申请'
+    - 'tell-or-print:   &b/nd team reject [玩家] &e拒绝申请'
+    - 'tell-or-print:   &b/nd team kick [队员] &e移出队员'
+    - 'tell-or-print:   &b/nd team transfer [队员] &e转让队长'
+    - 'tell-or-print:   &b/nd team confirm [确认码] &e确认队员的开本提议'
+    - 'tell-or-print:   &b/nd team leave &e离开队伍'
+    - 'tell-or-print:   &b/nd team disband &e解散队伍'
+  # 管理指令。
+  help-manage:
+    - 'tell-or-print:   &b/nd reload(r) &e校验并重新加载配置'
+    - 'tell-or-print:   &b/nd list(ls) &e查看实例及排队请求'
+    - 'tell-or-print:   &b/nd pool [地图] &e查看预备池和交付耗时'
+    - 'tell-or-print:   &b/nd create [地图] &e创建测试实例'
+    - 'tell-or-print:   &b/nd enter [实例 UUID] &e进入测试实例'
+    - 'tell-or-print:   &b/nd destroy [实例 UUID] &e回收测试实例'
+    - 'tell-or-print:   &b/nd abort [请求或实例 UUID] &e终止挑战或取消排队'
+    - 'tell-or-print:   &b/nd revive [玩家] &e管理员复活指定玩家'
+    - 'tell-or-print:   &b/nd save-region &e复制当前图内已加载的区块名单'
+    - 'tell-or-print:   &b/nd debug help &e查看调试指令'
+  # 调试指令。
+  help-debug:
+    - 'tell-or-print:   &b/nd debug components &e查看调度余量与外部组件'
+    - 'tell-or-print:   &b/nd debug variable &e查看可查询变量'
+    - 'tell-or-print:   &b/nd debug variable [玩家] [变量] &e读取变量值'
+    - 'tell-or-print:   &b/nd debug group [玩家] [动作组] &e预览动作组'
+  # 草稿查询。
+  help-view:
+    - 'tell-or-print:   &b/nd edit open [关卡] &e打开独立编辑世界'
+    - 'tell-or-print:   &b/nd edit info &e查看草稿状态'
+    - 'tell-or-print:   &b/nd edit panel &e浏览可点击的编辑面板'
+    - 'tell-or-print:   &b/nd edit check &e检查配置'
+    - 'tell-or-print:   &b/nd edit cancel &e退出编辑'
+  # 布局编辑。
+  help-layout:
+    - 'tell-or-print:   &b/nd edit pos1 &e记录第一个角'
+    - 'tell-or-print:   &b/nd edit pos2 &e记录第二个角'
+    - 'tell-or-print:   &b/nd edit region [区域] &e写入选区'
+    - 'tell-or-print:   &b/nd edit spawn &e设置出生点'
+    - 'tell-or-print:   &b/nd edit finish &e设置终点'
+    - 'tell-or-print:   &b/nd edit device [机关] &e移动机关'
+    - 'tell-or-print:   &b/nd edit wave [波次] [操作] &e调整刷怪点'
+    - 'tell-or-print:   &b/nd edit block [方块] &e编辑场景方块'
+    - 'tell-or-print:   &b/nd edit select [类型] [参数 可选] &e绑定点选工具'
+  # 脚本编辑。
+  help-script:
+    - 'tell-or-print:   &b/nd edit add [类型] [名称] [参数 可选] &e新增对象'
+    - 'tell-or-print:   &b/nd edit delete [路径] &e删除对象'
+    - 'tell-or-print:   &b/nd edit set [路径] [值] &e修改字段'
+    - 'tell-or-print:   &b/nd edit action [路径] [操作] [内容] &e编辑动作'
+    - 'tell-or-print:   &b/nd edit else [路径] [操作] [内容] &e编辑未命中分支'
+    - 'tell-or-print:   &b/nd edit condition [路径] [条件] &e编辑条件'
+    - 'tell-or-print:   &b/nd edit rollback [备份] &e打开历史草稿'
+  # 撤销编辑。
+  help-undo:
+    - 'tell-or-print:   &b/nd edit undo &e撤销最近改动'
+  # 发布指令。
+  help-publish:
+    - 'tell-or-print:   &b/nd edit publish [新地图名 可选] &e校验并发布草稿'
+  # 地形导入。
+  help-terrain:
+    - 'tell-or-print:   &b/nd import scan [来源] &e只读检查离线世界'
+    - 'tell-or-print:   &b/nd import report [页码 可选] &e翻阅检查报告'
+    - 'tell-or-print:   &b/nd import preview [来源] [地图] [关卡] [最小X Z] [最大X Z] [出生X Y Z] [终点X Y Z] &e预览选区'
+    - 'tell-or-print:   &b/nd import cancel &e取消正在读取的任务'
+  # 权限不足。
+  denied:
+    - 'tell-or-print: <prefix>&c无权执行此操作。'
+  # 空闲时的挑战列表。
+  available:
+    - 'tell-or-print: &7可挑战 <templates>。使用 /nd start 玩法名 开本，或用 /nd menu 打开 NeigeEngine 界面。'
+  # 找不到挑战。
+  unknown:
+    - 'tell-or-print: &c未开放该挑战。可用玩法 <templates>'
+  # 队长专属操作。
+  leader-only:
+    - 'tell-or-print: &7只有队长可以执行此操作。'
+  # 入场人数限制。
+  size:
+    - 'tell-or-print: &7挑战需要 <min> 至 <max> 人。'
+  # 已忙、死亡、离线或无法邀请。
+  unavailable:
+    - 'tell-or-print: &c<name> 当前不可用，请检查在线、队伍和副本状态。'
+  # 资格不符。
+  ineligible:
+    - 'tell-or-print: &c<name> 没有满足挑战权限或准入条件。'
+  # 票据不足。
+  missing-ticket:
+    - 'tell-or-print: &c<name> 需要 <item> × <amount>，装备与副手不计。'
+  # 挑战仍在冷却。
+  cooldown:
+    - 'tell-or-print: &7<name> 还需等待 <seconds> 秒才能再次进入。'
+  # 有未完成的恢复。
+  pending:
+    - 'tell-or-print: &7<name> 有待处理的返程或退票，请先执行 /nd recover。'
+  # 返程完成。
+  returned:
+    - 'tell-or-print: &a已恢复上次挑战前的位置和模式。'
+  # 返程未确认。
+  retry:
+    - 'tell-or-print: &7未能确认返程，稍后可用 /nd recover 重试。'
+  # 没有可领取的记录。
+  nothing:
+    - 'tell-or-print: &7当前没有可手动恢复的记录。'
+  # 退票完成。
+  refunded:
+    - 'tell-or-print: &a未能开场，已退还门票。'
+  # 背包已满。
+  refund-pending:
+    - 'tell-or-print: &7门票未全部退回，请腾出背包空间后输入 /nd recover。'
+  # 排队位置。
+  queue:
+    - 'tell-or-print: &7<template> 排队中，当前第 <position> 位。/nd leave 可取消。'
+  # 离开队列。
+  queue-cancel:
+    - 'tell-or-print: &7已取消排队，未扣票。'
+  # 重载移除队列。
+  queue-reload:
+    - 'tell-or-print: &7玩法已更新，请重新排队，未扣票。'
+  # 准备地图。
+  preparing:
+    - 'tell-or-print: &7正在准备 <template>，共 <size> 人。'
+  # 简单挑战开场。
+  started:
+    - 'tell-or-print: &7限时 <seconds> 秒。到达 <x> <y> <z> 即可通关。'
+  # 关卡开场。
+  encounter:
+    - 'tell-or-print: &7限时 <seconds> 秒。完成关卡后到达终点通关。'
+  # 死亡提示。
+  down:
+    - 'tell-or-print: &7你已倒下。还可复活 <remaining> 次，输入 /nd revive。'
+  # 全员倒下。
+  wipe:
+    - 'tell-or-print: &7全员倒下，<seconds> 秒内无人复活则挑战失败。'
+  # 复活结果。
+  revived:
+    - 'tell-or-print: &a<name> 已复活，剩余 <remaining> 次。'
+  # 复活失败。
+  revive-denied:
+    - 'tell-or-print: &7当前无法复活，请确认旁观状态、剩余次数、时限和出生点。'
+  # 挑战中状态。
+  lives:
+    - 'tell-or-print: &7剩余复活 <remaining> 次，倒下 <down> 人，离线 <offline> 人。'
+  # 暂留席位。
+  seat:
+    - 'tell-or-print: &7有成员掉线，保留席位 <seconds> 秒。挑战限时继续。'
+  # 回归原局。
+  rejoined:
+    - 'tell-or-print: &7<name> 已回到原局。'
+  # 超时。
+  timeout:
+    - 'tell-or-print: &c挑战超时。'
+  # 主动退出。
+  left:
+    - 'tell-or-print: &7成员离开，挑战结束。'
+  # 离线超时或无法重连。
+  disconnected:
+    - 'tell-or-print: &7成员掉线且未能恢复席位，挑战结束。'
+  # 团灭。
+  death:
+    - 'tell-or-print: &c挑战因死亡结束。'
+  # 启动失败。
+  entry-failed:
+    - 'tell-or-print: &c未能全员入场，取消挑战。局号 <id>'
+  # 关卡故障。
+  content-error:
+    - 'tell-or-print: &c关卡异常，挑战结束。请联系管理员核对局号 <id>'
+  # 关卡主动判定挑战失败。
+  failed:
+    - 'tell-or-print: &c未能完成关卡目标，挑战失败。'
+  # 向队长展示本次提议的实际参数。
+  parameters:
+    - 'tell-or-print: &7本次挑战参数 <parameters>'
+  # 开本参数校验失败。
+  invalid-parameters:
+    - 'tell-or-print: &c开本参数有误，<reason>。'
+  # 被终止。
+  aborted:
+    - 'tell-or-print: &7管理员已终止挑战。'
+  # 通关。
+  complete:
+    - 'tell-or-print: <prefix>&a挑战通关！'
+  # 结算需人工核对。
+  unconfirmed:
+    - 'tell-or-print: &7有奖励未能确认，请联系管理员核对。局号 <id>'
+  # 队伍频道。
+  chat:
+    - 'tell-or-print-no-color: §b[队伍] §f<name> §7› §f<message>'
+  # 无队伍。
+  no-team:
+    - 'tell-or-print: &7尚未组队。可直接 /nd start [玩法] 或 /nd team create。'
+  # 队伍成员。
+  members:
+    - 'tell-or-print: &7队伍（队长在首位）<members>'
+  # 队伍暂时不能操作。
+  locked:
+    - 'tell-or-print: &c本局或排队尚未结束，队伍已锁定。'
+  # 已有队伍。
+  in-team:
+    - 'tell-or-print: &7你已有队伍。'
+  # 创建队伍完成。
+  created:
+    - 'tell-or-print: &a已创建队伍，使用 /nd team invite 玩家名 或在 /nd menu 中邀请队员。'
+  # 收到邀请。
+  invited:
+    - 'tell-or-print: &7<name> 邀请你组队。60 秒内执行 /nd team accept <name> 或打开 /nd menu。'
+  # 发出邀请。
+  sent:
+    - 'tell-or-print: &7已邀请 <name>。'
+  # 邀请过期。
+  expired:
+    - 'tell-or-print: &7邀请已失效或队伍不可加入。'
+  # 加入队伍。
+  joined:
+    - 'tell-or-print: &a<name> 加入了队伍。'
+  # 本人退出。
+  quit-team:
+    - 'tell-or-print: &7已退出队伍。'
+  # 队员退出。
+  departed:
+    - 'tell-or-print: &7有队员离开了队伍。'
+  # 解散成功。
+  disbanded:
+    - 'tell-or-print: &7队伍已解散。'
+  # 公开队伍和上限。
+  listing:
+    - 'tell-or-print: &b<name> 的队伍 · <size>/<limit> · /nd team apply <name>'
+  # 列表说明。
+  directory:
+    - 'tell-or-print: &7可申请的队伍共 <count> 支，使用 /nd team apply 队长名 申请，或在 /nd menu 中浏览。'
+  # 人数限制错误。
+  bad-limit:
+    - 'tell-or-print: &7上限须为 1 到 9999 的整数且不能低于现有人数。'
+  # 队伍满员。
+  team-full:
+    - 'tell-or-print: &7队伍已满。'
+  # 招募开启。
+  listed:
+    - 'tell-or-print: &7已公开招募。'
+  # 招募结束。
+  unlisted:
+    - 'tell-or-print: &7已停止公开招募。'
+  # 申请被拒。
+  rejected:
+    - 'tell-or-print: &7队长已拒绝申请。'
+  # 拒绝邀请。
+  declined:
+    - 'tell-or-print: &7<name> 拒绝了邀请。'
+  # 移出队伍。
+  kicked:
+    - 'tell-or-print: &7队长已将你移出队伍。'
+  # 队长转让。
+  transferred:
+    - 'tell-or-print: &7<name> 已成为新队长。'
+  # 队员提出的挑战请求。
+  proposed:
+    - 'tell-or-print: &7<name> 希望挑战 <code>，请队长在 60 秒内执行 /nd team confirm <code>。'
+  # 收到申请。
+  applied:
+    - 'tell-or-print: &7<name> 申请加入队伍，60 秒内执行 /nd team approve <name>。'
+  # 已提出申请。
+  applying:
+    - 'tell-or-print: &7已向 <name> 提交入队申请。'
+  # 菜单已失效。
+  stale:
+    - 'tell-or-print: &7队伍或挑战状态已变化，请重新打开菜单。'
+  # 玩家限定。
+  player-only:
+    - 'tell-or-print: &c请在游戏内执行此指令。'
+  # 找不到指定玩家。
+  player-missing:
+    - 'tell-or-print: &c该玩家不在线。'
+  # 服务端版本。
+  status:
+    - 'tell-or-print: &6NeigeDungeon &f<version> &8· &7<server>'
+  # 当前挑战。
+  progress:
+    - 'tell-or-print: &b<template> &7<id>'
+    - 'tell-or-print: &7当前阶段 &f<phase> <result>'
+  # 管理员概览。
+  overview:
+    - 'tell-or-print: &7已载入地图 &f<templates> &8· &7活跃实例 &f<count>'
+  # 中止成功。
+  abort-success:
+    - 'tell-or-print: &a已终止挑战。'
+  # 中止失败。
+  abort-missing:
+    - 'tell-or-print: &c没有进行中的挑战。'
+  # 预备池的容量与交付统计。
+  pool:
+    - 'tell-or-print: &b<map> &7预备 &f<ready>/<target> &7准备中 &f<preparing> &7每份约 &f<chunks> &7区块，补位失败 &f<failures>'
+    - 'tell-or-print: &7就绪命中 &f<hits> &7准备中领取 &f<pending> &7按需创建 &f<cold> &7成功交付 &f<delivered> &7平均等待 &f<average>'
+  # 点击复制区块名单，复制内容由当前世界决定。
+  save-region:
+    - 'nd-copy: &b已加载 <count> 个图内区块，点击复制名单。&7请先核对视距和邻区。'
+  # 实例列表总数。
+  instances:
+    - 'tell-or-print: &7实例总数 &f<count>'
+  # 单个实例。
+  instance:
+    - 'tell-or-print: &b<id> &f<state> &7<kind>'
+  # 排队请求列表。
+  queued:
+    - 'tell-or-print: &b<id> &f<template> &7排队第 <position> 位'
+  # 重载完成。
+  reloaded:
+    - 'tell-or-print: &a已载入 &f<templates>'
+  # 测试实例创建成功。
+  ready:
+    - 'tell-or-print: &a副本就绪 &f<id> &7共 <chunks> 个区块'
+    - 'tell-or-print: &b/nd enter <id> &e进入测试实例'
+  # 测试实例回收。
+  destroyed:
+    - 'tell-or-print: &a已回收 <id>'
+  # 进入测试实例失败。
+  enter-failed:
+    - 'tell-or-print: &c请核对实例状态、当前位置和出生点。'
+  # 无法退出。
+  leave-failed:
+    - 'tell-or-print: &c当前无法离开副本。'
+  # 实例参数错误。
+  bad-id:
+    - 'tell-or-print: &c请填写 /nd list 中的完整 UUID。'
+  # 管理操作错误。
+  error:
+    - 'tell-or-print: &c操作失败 &f<reason>'
+  # 依赖异常。
+  inactive:
+    - 'tell-or-print: &c关卡暂不可用 <template>'
+  # 无法领取局内物品。
+  full-inventory:
+    - 'tell-or-print: &c背包空间不足，请整理后重新领取。'
+  # 调度余量。
+  debug-batch:
+    - 'tell-or-print: &7等待 <waiting>，本批余量 <remaining>'
+  # 组件详情。
+  debug-component:
+    - 'tell-or-print: &b<key> &7<description>'
+  # 变量分组。
+  debug-variables:
+    - 'tell-or-print: &b队伍 &7team_id / team_size / leader_name / is_leader'
+    - 'tell-or-print: &b挑战 &7instance / template / map / phase / result / queue / down / revives / checkpoint / revive_at'
+    - 'tell-or-print: &b关卡 &7tick / script_outcome / param_参数 / number_数值 / list_列表 / area_区域 / timer_计时器 / var_变量'
+  # 变量值。
+  debug-value:
+    - 'tell-or-print: &b<key> &7= &f<value>'
+  # 动作组预览。
+  debug-group:
+    - 'tell-or-print: &7<preview>'
+  # 没有可预览的关卡。
+  debug-empty:
+    - 'tell-or-print: &7没有运行中的关卡。'
+  # 点选结果。
+  edit-position:
+    - 'tell-or-print: &7下一次定位使用 <position>'
+  # 等待发布结束。
+  edit-closing:
+    - 'tell-or-print: &7发布已提交，完成后退出。'
+  # 报告页码。
+  import-report:
+    - 'tell-or-print: &b导入报告 <page>/<pages> &7· /nd import report [页码]'
+  # 报告内容。
+  import-line:
+    - 'tell-or-print: &7<line>'
+  # 已停止读取。
+  import-cancel:
+    - 'tell-or-print: &7已取消读取。'
+  # 导入进度。
+  import-reading:
+    - 'tell-or-print: &7正在只读检查离线副本。'
+  # 准备编辑世界。
+  edit-loading:
+    - 'tell-or-print: &7正在准备独立编辑世界。'
+  # 草稿状态。
+  edit-status:
+    - 'tell-or-print: &b<name> &7<phase> · 未保存变更 <changes>'
+    - 'tell-or-print: &7实例 <id> · 备份 <backup> · 最近错误 <error>'
+  # 编辑或导入失败。
+  edit-error:
+    - 'tell-or-print: &c编辑失败 &f<reason>'
+  # 发布成功。
+  edit-published:
+    - 'tell-or-print: &a已发布。'
+  # 发布时依赖发生变化。
+  edit-written:
+    - 'tell-or-print: &e文件已写入，恢复依赖后请重载。'
+  # 首次发布。
+  edit-new:
+    - 'tell-or-print: &a新建关卡 <name>'
+  # 历史草稿位置。
+  edit-backup:
+    - 'tell-or-print: &7回滚草稿 &b/nd edit rollback <backup>'
+  # 进入编辑模式。
+  edit-open:
+    - 'tell-or-print: &6已打开 <name> &7· 地图 <map> · /nd edit panel'
+  # 已读历史版本。
+  edit-history:
+    - 'tell-or-print: &7已载入历史草稿，仍需 check 和 publish。'
+  # 点选方式。
+  edit-select:
+    - 'tell-or-print: &b选择器 <mode> &7· 主手点选，corners 左右键选两个角，select off 取消'
+  # 校验通过。
+  edit-checked:
+    - 'tell-or-print: &a关卡校验通过。'
+  # 撤销结果。
+  edit-undo:
+    - 'tell-or-print: &7已撤销。'
+  # 已记录坐标。
+  edit-point:
+    - 'tell-or-print: &b<operation> &7<position>'
+  # 编辑成功。
+  edit-updated:
+    - 'tell-or-print: &a草稿已更新 <operation> <position> &7· 可用 undo、check、publish。'
+  # 编辑面板说明。
+  edit-panel:
+    - 'tell-or-print: &6关卡草稿  &f<name>  &8/  &7<map>'
+    - 'tell-or-print: &7按 T 打开聊天，点击填入命令，确认后执行。'
+  # 每行保留 nd-controls 可显示可点击的命令建议，点击不会自动执行。
+  edit-controls:
+    - 'nd-controls'
+  # 字段值。
+  edit-field:
+    - 'tell-or-print: &b<key> &f<value>'
+  # 查看对象。
+  edit-object:
+    - 'tell-or-print: &6<key>'

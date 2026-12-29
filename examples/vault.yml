@@ -1,0 +1,28 @@
+# 读取同版存档的 region 目录。
+terrain: region
+# 最小区块 X。
+min-x: -1
+# 最小区块 Z。
+min-z: -1
+# 最大区块 X。
+max-x: 0
+# 最大区块 Z。
+max-z: 0
+# 出生方块 X。
+spawn-x: 0
+# 脚部方块 Y，脚下应有地板。
+spawn-y: 65
+# 出生方块 Z。
+spawn-z: 0
+# 提前准备一份世界，领取后补位。
+reserve: true
+# 尝试提前构造每个实例的 Paper 和 Spigot 配置，构造时会短暂替换全局引用。
+experimental-config-swap: true
+# 拦截本副本的主线程队列，给符合条件的纯地形区块使用简化发布路径。
+experimental-main-queue: true
+# 额外读取目标外两圈完整地形，存档必须覆盖外围。
+preload-border: true
+# 发布完成后立即尝试交付，必要时在本刻结束时安全复查。
+immediate-delivery: true
+# 实体走刻范围从四边各内缩 0 至 2 个区块，0 表示全图，内缩后必须保留中心区域。
+entity-ticking-inset: 0

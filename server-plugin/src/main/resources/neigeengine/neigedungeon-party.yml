@@ -1,0 +1,483 @@
+id: neigedungeon-party  # 组队主界面，使用 /nd menu 打开并绑定当前玩家。
+title: ''  # 用画布内的标题替代引擎默认角标。
+width: 512  # 设计宽度。
+height: 288  # 设计高度。
+background-color: 2013530130  # 透出游戏画面的遮罩。
+variables:  # 每个界面独立接收当前页数据。
+  ne-fit-screen: "true"  # 等比适配窗口尺寸和 GUI 比例。
+  heading: ''  # 菜单标题。
+  roster: ''  # 成员数量。
+  section: ''  # 列表标题。
+  description: ''  # 挑战进度或空列表说明。
+  page: ''  # 当前页和总页数。
+  primary: ''  # 创建队伍或切换招募。
+  secondary: ''  # 加入、解散或离队。
+  third: ''  # 拒绝或查看提议。
+  trials: ''  # 副本列表。
+  players: ''  # 公开队伍或邀请。
+  requests: ''  # 入队申请。
+  members: ''  # 管理成员。
+  confirm: ''  # 确认当前提议、取消排队或复活。
+  previous: ''  # 上一页。
+  refresh: ''  # 刷新队伍。
+  next: ''  # 下一页。
+  name-1: ''  # 名册第 1 行。
+  entry-1: ''  # 操作列表第 1 行。
+  param-1: ''  # 提议参数第 1 行。
+  name-2: ''  # 名册第 2 行。
+  entry-2: ''  # 操作列表第 2 行。
+  param-2: ''  # 提议参数第 2 行。
+  name-3: ''  # 名册第 3 行。
+  entry-3: ''  # 操作列表第 3 行。
+  param-3: ''  # 提议参数第 3 行。
+  name-4: ''  # 名册第 4 行。
+  entry-4: ''  # 操作列表第 4 行。
+  param-4: ''  # 提议参数第 4 行。
+components:  # 默认不绑定任何物品或容器槽位。
+  shade:  # 底部投影。
+    type: color  # 色块。
+    x: 37  # 横坐标。
+    y: 30  # 纵坐标。
+    width: 442  # 宽度。
+    height: 234  # 高度。
+    color: -2080372720  # 起始颜色。
+  panel:  # 主面板。
+    type: color  # 色块。
+    x: 35  # 横坐标。
+    y: 26  # 纵坐标。
+    width: 442  # 宽度。
+    height: 234  # 高度。
+    color: -83093213  # 起始颜色。
+    end-color: -83028190  # 渐变终点。
+  mast:  # 标题栏。
+    type: color  # 色块。
+    x: 35  # 横坐标。
+    y: 26  # 纵坐标。
+    width: 442  # 宽度。
+    height: 39  # 高度。
+    color: -15254460  # 起始颜色。
+    end-color: -15719375  # 渐变终点。
+  line:  # 顶边高光。
+    type: color  # 色块。
+    x: 35  # 横坐标。
+    y: 26  # 纵坐标。
+    width: 442  # 宽度。
+    height: 2  # 高度。
+    color: -10095664  # 起始颜色。
+    end-color: -15252653  # 渐变终点。
+  crest-left:  # 门柱左侧。
+    type: color  # 色块。
+    x: 52  # 横坐标。
+    y: 42  # 纵坐标。
+    width: 3  # 宽度。
+    height: 11  # 高度。
+    color: -10490928  # 起始颜色。
+  crest-right:  # 门柱右侧。
+    type: color  # 色块。
+    x: 65  # 横坐标。
+    y: 42  # 纵坐标。
+    width: 3  # 宽度。
+    height: 11  # 高度。
+    color: -10490928  # 起始颜色。
+  crest-cap:  # 门楣。
+    type: color  # 色块。
+    x: 55  # 横坐标。
+    y: 39  # 纵坐标。
+    width: 10  # 宽度。
+    height: 3  # 高度。
+    color: -10490928  # 起始颜色。
+  crest-core:  # 门芯。
+    type: color  # 色块。
+    x: 59  # 横坐标。
+    y: 45  # 纵坐标。
+    width: 2  # 宽度。
+    height: 5  # 高度。
+    color: -13711  # 起始颜色。
+  brand:  # 插件名称。
+    type: label  # 文字。
+    x: 76  # 横坐标。
+    y: 41  # 纵坐标。
+    width: 137  # 宽度。
+    height: 15  # 高度。
+    text: "NeigeDungeon"  # 显示内容。
+    color: 16383484  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 1.3  # 字号比例。
+  heading:  # 菜单标题。
+    type: label  # 文字。
+    x: 230  # 横坐标。
+    y: 42  # 纵坐标。
+    width: 189  # 宽度。
+    height: 15  # 高度。
+    text: "<heading>"  # 显示内容。
+    color: 13500401  # 字色。
+    clip: true  # 限制在文字区域内。
+  close-button:  # 关闭菜单。
+    type: button  # 按钮。
+    x: 443  # 横坐标。
+    y: 36  # 纵坐标。
+    width: 22  # 宽度。
+    height: 20  # 高度。
+    text: "×"  # 按钮文案。
+    fill: "#193D47"  # 默认背景。
+    hover-fill: "#824657"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "close: "  # 主操作。
+  divider:  # 分栏竖线。
+    type: color  # 色块。
+    x: 219  # 横坐标。
+    y: 78  # 纵坐标。
+    width: 1  # 宽度。
+    height: 137  # 高度。
+    color: -14532533  # 起始颜色。
+  roster:  # 成员数量。
+    type: label  # 文字。
+    x: 51  # 横坐标。
+    y: 82  # 纵坐标。
+    width: 155  # 宽度。
+    height: 15  # 高度。
+    text: "<roster>"  # 显示内容。
+    color: 14939631  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 1.13  # 字号比例。
+  portrait:  # 人物背景。
+    type: color  # 色块。
+    x: 51  # 横坐标。
+    y: 101  # 纵坐标。
+    width: 49  # 宽度。
+    height: 69  # 高度。
+    color: -15253426  # 起始颜色。
+    end-color: -15520970  # 渐变终点。
+  pedestal:  # 人物底座。
+    type: color  # 色块。
+    x: 57  # 横坐标。
+    y: 165  # 纵坐标。
+    width: 37  # 宽度。
+    height: 1  # 高度。
+    color: -11084863  # 起始颜色。
+  avatar:  # 当前角色。
+    type: entity  # 模型预览。
+    x: 51  # 横坐标。
+    y: 101  # 纵坐标。
+    width: 49  # 宽度。
+    height: 64  # 高度。
+    entity: self  # 显示当前玩家。
+    entity-scale: 28  # 模型大小。
+    hide-name: true  # 隐藏头顶姓名。
+  name-1:  # 名册第 1 行。
+    type: label  # 文字。
+    x: 106  # 横坐标。
+    y: 106  # 纵坐标。
+    width: 107  # 宽度。
+    height: 15  # 高度。
+    text: "<name-1>"  # 显示内容。
+    color: 14084840  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  name-2:  # 名册第 2 行。
+    type: label  # 文字。
+    x: 106  # 横坐标。
+    y: 122  # 纵坐标。
+    width: 107  # 宽度。
+    height: 15  # 高度。
+    text: "<name-2>"  # 显示内容。
+    color: 14084840  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  name-3:  # 名册第 3 行。
+    type: label  # 文字。
+    x: 106  # 横坐标。
+    y: 138  # 纵坐标。
+    width: 107  # 宽度。
+    height: 15  # 高度。
+    text: "<name-3>"  # 显示内容。
+    color: 14084840  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  name-4:  # 名册第 4 行。
+    type: label  # 文字。
+    x: 106  # 横坐标。
+    y: 154  # 纵坐标。
+    width: 107  # 宽度。
+    height: 15  # 高度。
+    text: "<name-4>"  # 显示内容。
+    color: 14084840  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  primary:  # 创建队伍或切换招募。
+    type: button  # 按钮。
+    x: "js: variables['primary'] ? 51 : -2048"  # 无可用操作时移出画布。
+    y: 178  # 纵坐标。
+    width: 154  # 宽度。
+    height: 18  # 高度。
+    text: "<primary>"  # 按钮文案。
+    fill: "#14515A"  # 默认背景。
+    hover-fill: "#206971"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu primary"  # 主操作。
+  secondary:  # 加入、解散或离队。
+    type: button  # 按钮。
+    x: "js: variables['secondary'] ? 51 : -2048"  # 无可用操作时移出画布。
+    y: 199  # 纵坐标。
+    width: 154  # 宽度。
+    height: 18  # 高度。
+    text: "<secondary>"  # 按钮文案。
+    fill: "#3D2A36"  # 默认背景。
+    hover-fill: "#663446"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu secondary"  # 主操作。
+  third:  # 拒绝或查看提议。
+    type: button  # 按钮。
+    x: "js: variables['third'] ? 51 : -2048"  # 无可用操作时移出画布。
+    y: 229  # 纵坐标。
+    width: 154  # 宽度。
+    height: 19  # 高度。
+    text: "<third>"  # 按钮文案。
+    fill: "#223748"  # 默认背景。
+    hover-fill: "#345266"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu third"  # 主操作。
+  trials:  # 副本列表。
+    type: button  # 按钮。
+    x: "js: variables['trials'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 76  # 纵坐标。
+    width: 54  # 宽度。
+    height: 20  # 高度。
+    text: "<trials>"  # 按钮文案。
+    fill: "#172D38"  # 默认背景。
+    hover-fill: "#2B4957"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu trials"  # 主操作。
+  players:  # 公开队伍或邀请。
+    type: button  # 按钮。
+    x: "js: variables['players'] ? 291 : -2048"  # 无可用操作时移出画布。
+    y: 76  # 纵坐标。
+    width: 54  # 宽度。
+    height: 20  # 高度。
+    text: "<players>"  # 按钮文案。
+    fill: "#172D38"  # 默认背景。
+    hover-fill: "#2B4957"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu players"  # 主操作。
+  requests:  # 入队申请。
+    type: button  # 按钮。
+    x: "js: variables['requests'] ? 349 : -2048"  # 无可用操作时移出画布。
+    y: 76  # 纵坐标。
+    width: 54  # 宽度。
+    height: 20  # 高度。
+    text: "<requests>"  # 按钮文案。
+    fill: "#172D38"  # 默认背景。
+    hover-fill: "#2B4957"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu requests"  # 主操作。
+  members:  # 管理成员。
+    type: button  # 按钮。
+    x: "js: variables['members'] ? 407 : -2048"  # 无可用操作时移出画布。
+    y: 76  # 纵坐标。
+    width: 54  # 宽度。
+    height: 20  # 高度。
+    text: "<members>"  # 按钮文案。
+    fill: "#172D38"  # 默认背景。
+    hover-fill: "#2B4957"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu members"  # 主操作。
+  section:  # 列表标题。
+    type: label  # 文字。
+    x: 234  # 横坐标。
+    y: 105  # 纵坐标。
+    width: 225  # 宽度。
+    height: 15  # 高度。
+    text: "<section>"  # 显示内容。
+    color: 8188625  # 字色。
+    clip: true  # 限制在文字区域内。
+  description:  # 挑战进度或空列表说明。
+    type: label  # 文字。
+    x: 234  # 横坐标。
+    y: 126  # 纵坐标。
+    width: 222  # 宽度。
+    height: 65  # 高度。
+    text: "<description>"  # 显示内容。
+    color: 11654104  # 字色。
+    clip: true  # 限制在文字区域内。
+    wrap: true  # 长文本自动换行。
+  entry-1:  # 操作列表第 1 行。
+    type: button  # 按钮。
+    x: "js: variables['entry-1'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 120  # 纵坐标。
+    width: 228  # 宽度。
+    height: 22  # 高度。
+    text: "<entry-1>"  # 按钮文案。
+    fill: "#164148"  # 默认背景。
+    hover-fill: "#23615F"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu entry-1"  # 主操作。
+        right: "command: neigedungeon:neigedungeon menu entry-1-right"  # 仅处理申请拒绝和移出成员。
+  param-1:  # 提议参数第 1 行。
+    type: label  # 文字。
+    x: 235  # 横坐标。
+    y: 121  # 纵坐标。
+    width: 224  # 宽度。
+    height: 15  # 高度。
+    text: "<param-1>"  # 显示内容。
+    color: 15463924  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  entry-2:  # 操作列表第 2 行。
+    type: button  # 按钮。
+    x: "js: variables['entry-2'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 145  # 纵坐标。
+    width: 228  # 宽度。
+    height: 22  # 高度。
+    text: "<entry-2>"  # 按钮文案。
+    fill: "#162D39"  # 默认背景。
+    hover-fill: "#23615F"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu entry-2"  # 主操作。
+        right: "command: neigedungeon:neigedungeon menu entry-2-right"  # 仅处理申请拒绝和移出成员。
+  param-2:  # 提议参数第 2 行。
+    type: label  # 文字。
+    x: 235  # 横坐标。
+    y: 138  # 纵坐标。
+    width: 224  # 宽度。
+    height: 15  # 高度。
+    text: "<param-2>"  # 显示内容。
+    color: 15463924  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  entry-3:  # 操作列表第 3 行。
+    type: button  # 按钮。
+    x: "js: variables['entry-3'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 170  # 纵坐标。
+    width: 228  # 宽度。
+    height: 22  # 高度。
+    text: "<entry-3>"  # 按钮文案。
+    fill: "#162D39"  # 默认背景。
+    hover-fill: "#23615F"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu entry-3"  # 主操作。
+        right: "command: neigedungeon:neigedungeon menu entry-3-right"  # 仅处理申请拒绝和移出成员。
+  param-3:  # 提议参数第 3 行。
+    type: label  # 文字。
+    x: 235  # 横坐标。
+    y: 155  # 纵坐标。
+    width: 224  # 宽度。
+    height: 15  # 高度。
+    text: "<param-3>"  # 显示内容。
+    color: 15463924  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  entry-4:  # 操作列表第 4 行。
+    type: button  # 按钮。
+    x: "js: variables['entry-4'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 195  # 纵坐标。
+    width: 228  # 宽度。
+    height: 22  # 高度。
+    text: "<entry-4>"  # 按钮文案。
+    fill: "#162D39"  # 默认背景。
+    hover-fill: "#23615F"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu entry-4"  # 主操作。
+        right: "command: neigedungeon:neigedungeon menu entry-4-right"  # 仅处理申请拒绝和移出成员。
+  param-4:  # 提议参数第 4 行。
+    type: label  # 文字。
+    x: 235  # 横坐标。
+    y: 172  # 纵坐标。
+    width: 224  # 宽度。
+    height: 15  # 高度。
+    text: "<param-4>"  # 显示内容。
+    color: 15463924  # 字色。
+    clip: true  # 限制在文字区域内。
+    font-scale: 0.94  # 字号比例。
+  confirm:  # 确认当前提议、取消排队或复活。
+    type: button  # 按钮。
+    x: "js: variables['confirm'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 194  # 纵坐标。
+    width: 228  # 宽度。
+    height: 22  # 高度。
+    text: "<confirm>"  # 按钮文案。
+    fill: "#17583F"  # 默认背景。
+    hover-fill: "#216A50"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu confirm"  # 主操作。
+  foot-line:  # 底部细线。
+    type: color  # 色块。
+    x: 51  # 横坐标。
+    y: 223  # 纵坐标。
+    width: 410  # 宽度。
+    height: 1  # 高度。
+    color: -14133917  # 起始颜色。
+    end-color: -14863037  # 渐变终点。
+  previous:  # 上一页。
+    type: button  # 按钮。
+    x: "js: variables['previous'] ? 233 : -2048"  # 无可用操作时移出画布。
+    y: 229  # 纵坐标。
+    width: 52  # 宽度。
+    height: 19  # 高度。
+    text: "<previous>"  # 按钮文案。
+    fill: "#19333D"  # 默认背景。
+    hover-fill: "#29565C"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu previous"  # 主操作。
+  page:  # 当前页和总页数。
+    type: label  # 文字。
+    x: 298  # 横坐标。
+    y: 235  # 纵坐标。
+    width: 46  # 宽度。
+    height: 15  # 高度。
+    text: "<page>"  # 显示内容。
+    color: 11718871  # 字色。
+    clip: true  # 限制在文字区域内。
+  next:  # 下一页。
+    type: button  # 按钮。
+    x: "js: variables['next'] ? 336 : -2048"  # 无可用操作时移出画布。
+    y: 229  # 纵坐标。
+    width: 52  # 宽度。
+    height: 19  # 高度。
+    text: "<next>"  # 按钮文案。
+    fill: "#19333D"  # 默认背景。
+    hover-fill: "#29565C"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu next"  # 主操作。
+  refresh:  # 刷新队伍。
+    type: button  # 按钮。
+    x: "js: variables['refresh'] ? 395 : -2048"  # 无可用操作时移出画布。
+    y: 229  # 纵坐标。
+    width: 66  # 宽度。
+    height: 19  # 高度。
+    text: "<refresh>"  # 按钮文案。
+    fill: "#174453"  # 默认背景。
+    hover-fill: "#286679"  # 悬停背景。
+    clip: true  # 不越过按钮范围。
+    actions:  # 由服务端验证本次请求。
+      server:  # 调用 NeigeItems 动作。
+        click: "command: neigedungeon:neigedungeon menu refresh"  # 主操作。

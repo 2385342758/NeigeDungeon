@@ -1,0 +1,35 @@
+# demo 和 zenith 两种玩法共用这张石砖平台，分别在 encounters 中配置。
+# 使用同版存档时改为 region 并准备 templates/demo/region。
+terrain: platform
+# 最小区块 X，包含边界。
+min-x: -1
+# 最小区块 Z，包含边界。
+min-z: -1
+# 最大区块 X，包含边界。
+max-x: 0
+# 最大区块 Z，包含边界。
+max-z: 0
+# 玩家出生方块 X。
+spawn-x: 0
+# 出生时脚部方块 Y。
+spawn-y: 65
+# 玩家出生方块 Z。
+spawn-z: 0
+# 共享预备数量，可填 0 至 16，true 相当于 1。领取后自动补位。
+reserve: false
+# 可选的玩法专属预备池，和共享池合计最多 16 个。先确认已启用 zenith。
+# reserve-for:
+#   # 为点灯试炼预留一份。
+#   zenith: 1
+# 预设独立世界配置，创建时短暂替换全局引用。
+experimental-config-swap: true
+# 使用存档时简化纯地形区块的主线程发布。
+experimental-main-queue: true
+# 使用存档时从原图额外读取外围两圈完整区块。
+preload-border: true
+# 发布完成后立即尝试交付，必要时在本刻结束时安全复查。
+immediate-delivery: true
+# 实体走刻范围从四边各内缩 0 至 2 个区块，0 表示全图，内缩后必须保留中心区域。
+entity-ticking-inset: 0
+# 可选的区块坐标名单，不能和正数内缩同时使用。/nd save-region 可复制已加载区块。
+# ticket-chunks: [[-1, -1], [-1, 0], [0, -1], [0, 0]]

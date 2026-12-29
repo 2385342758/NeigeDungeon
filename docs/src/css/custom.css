@@ -1,0 +1,28 @@
+:root {
+  --ifm-color-primary: #08766e;
+  --ifm-color-primary-dark: #076a63;
+  --ifm-color-primary-darker: #07645e;
+  --ifm-color-primary-darkest: #06534d;
+  --ifm-color-primary-light: #098279;
+  --ifm-color-primary-lighter: #09887f;
+  --ifm-color-primary-lightest: #0a998f;
+  --ifm-code-font-size: 91%;
+  --ifm-font-family-base: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ifm-heading-font-weight: 700;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #65dfcc;
+  --ifm-color-primary-dark: #4ad9c3;
+  --ifm-color-primary-darker: #3dd7bf;
+  --ifm-color-primary-darkest: #26b9a2;
+  --ifm-color-primary-light: #80e5d5;
+  --ifm-color-primary-lighter: #8de8d9;
+  --ifm-color-primary-lightest: #b6f0e7;
+}
+.markdown { line-height: 1.85; }
+.markdown h1:first-child { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.markdown table { font-size: .94rem; }
+.markdown th { white-space: nowrap; }
+.markdown img { border-radius: 8px; }
+.footer { padding-block: 1.5rem; }
+.footer__links { margin-bottom: .65rem; }

@@ -1,0 +1,139 @@
+# 点灯试炼。执行 /nd s zenith 进入，共用 demo 地形，所有进度和方块只属于本局。
+template: demo
+# 点灯试炼的入场、复活与局内限制。
+policy:
+  # 最多可同时进行三局，超出的队伍进入队列。
+  max-instances: 3
+  # 每位成员的复活次数。
+  revives: 1
+  # 全员倒下后保留的复活窗口，单位秒。
+  wipe-seconds: 20
+  # 离线席位保留秒数。
+  reconnect-seconds: 60
+  # 玩家再次进入的冷却秒数，0 表示不限。
+  cooldown-seconds: 0
+  # 允许个别成员提前退出，其他人可继续挑战。
+  continue-on-leave: true
+  # 只在本局切换模式，返程时恢复。
+  game-mode: ADVENTURE
+  # 优先使用最近的检查点，尚未激活时回出生点。
+  revive-at: checkpoint
+  # 成功复活后执行。
+  revive-actions:
+    - 'tell-or-print: &a你已回到试炼场。'
+  # 禁止在场内直接使用的物品。
+  blocked-items:
+    # 也可将此节换成 rule: travel-items，引用本插件 item-conditions/example.yml 的条件。
+    item-condition:
+      # 禁止末影珍珠。
+      material: ENDER_PEARL
+  # 拦截的抛射物类型。
+  blocked-projectiles: [ENDER_PEARL]
+  # 需要禁止的游戏命令根，保留 /nd leave 出口。
+  blocked-commands: [home, spawn]
+  # 可选的 NeigeItems 准入条件，取消注释后每名成员都需要点灯试炼权限。
+  # entry-condition: "player.hasPermission('neigedungeon.zenith')"
+  # 可选门票，启用时一并取消下方字段的注释。
+  # ticket:
+  #   # 菜单和缺票提示显示的名称。
+  #   name: 试炼通行证
+  #   # 每人扣除数量。
+  #   amount: 1
+  #   # 此条门票的内联物品条件。
+  #   item-condition:
+  #     # 限定票据材质。
+  #     material: PAPER
+  #   # 同时满足本条材质条件和本插件 item-conditions/example.yml 中的 NeigeItems 票据条件。
+  #   rule: 'this && zenith-pass'
+# 挑战门槛与结算。
+challenge:
+  # 允许单人。
+  min-players: 1
+  # 最多四人合作。
+  max-players: 4
+  # 限时三分钟。
+  timeout-seconds: 180
+  # 终点金块正上方的 X。
+  finish-x: 8
+  # 脚部 Y。
+  finish-y: 65
+  # 终点 Z。
+  finish-z: 0
+  # 按成员执行，默认只发提示，不额外发物品。
+  reward-actions:
+    - 'tell-or-print: &6试炼完成 &8· &f你已点亮灯台并穿过石门。'
+# 即使绕过石门，未激活灯台也不能结算。
+finish-condition: "numbers.get('lit') == 1"
+# 关卡内独立的计数器。
+numbers:
+  # 0 表示未点亮，1 表示已点亮。
+  lit: 0
+# 脚下的路标，坐标顺序为 X、Y、Z。
+blocks:
+  # 蓝白路标指向东侧。
+  '1_64_0': POLISHED_ANDESITE
+  # 灯台地板。
+  '2_64_0': SEA_LANTERN
+  # 检查点。
+  '4_64_0': SEA_LANTERN
+  # 通关标记。
+  '8_64_0': GOLD_BLOCK
+# 两个角点都计入区域。
+regions:
+  # 踏入海晶灯上方激活灯台。
+  beacon: [[2, 65, 0], [2, 66, 0]]
+  # 向东六格的通道。
+  gate: [[6, 65, -1], [6, 67, 1]]
+# 障碍名与区域名相同。
+doors:
+  # 开场临时填充，开门恢复原方块。
+  gate: IRON_BLOCK
+# 按策略选择的复活位置。
+checkpoints:
+  # 激活灯台后再倒下，从门前复活。
+  bridge: [4, 65, 0]
+# 通过动作组复用提示。
+groups:
+  # 仅向触发指令的玩家提示当前目标。
+  hint:
+    # 保留触发玩家。
+    target: self
+    # NeigeItems 条件只读本局计数器。
+    condition: "numbers.get('lit') == 1"
+    # 已触发灯台。
+    actions:
+      - 'tell: &a石门已开启，继续向东，站到金块上。'
+    # 尚未触发。
+    else-actions:
+      - 'tell: &e先走到东面两格的海晶灯上。'
+# 事件按配置依次判定。
+events:
+  # 全员进场后设置关卡。
+  welcome:
+    # 同一局只开场一次。
+    trigger: start
+    # 封闭石门，告知目标。
+    actions:
+      - 'nd-close: gate'
+      - 'nd-broadcast: 踏上东面两格的海晶灯，再走到金块上。输入 /nd trigger hint 查看提示。'
+  # 第一个踩到灯台的成员为整队解锁。
+  light:
+    # 检查玩家脚部坐标。
+    trigger: enter beacon
+    # 避免重复开门。
+    once: true
+    # 按顺序更新本局状态与检查点。
+    actions:
+      - 'nd-set: lit 1'
+      - 'nd-open: gate'
+      - 'nd-checkpoint: bridge'
+      - 'nd-broadcast: 灯台已激活！穿过石门，到达金块即可通关。'
+  # 允许主动查看提示。
+  directions:
+    # 只接受本局成员执行 /nd trigger hint。
+    trigger: command hint
+    # 可以反复查询。
+    once: false
+    # 复用上面的命名动作组。
+    actions:
+      - 'nd-call: hint'

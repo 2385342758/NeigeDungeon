@@ -1,0 +1,348 @@
+# 复用 8×8 回声石室。
+template: ruins
+# 本关的复活与团灭规则。
+policy:
+  # 每人可在本局复活一次。
+  revives: 1
+  # 全队倒下后留出十秒自救。
+  wipe-seconds: 10
+# 挑战规则。
+challenge:
+  # 可单人进入。
+  min-players: 1
+  # 最多两名队员。
+  max-players: 2
+  # 挑战时限，单位秒。
+  timeout-seconds: 300
+  # 保留原出口横坐标。
+  finish-x: 259
+  # 保留原出口高度。
+  finish-y: 66
+  # 保留原出口纵坐标。
+  finish-z: 207
+  # 成功时由 NeigeItems 执行一次。
+  reward-actions: ["give-exp: 8"]
+# 仅在复原石墙后凭口令通关。
+finish-condition: "false"
+# 各局独立的进度。
+numbers:
+  # 双人集结次数。
+  gathered: 0
+  # 祭坛清空次数。
+  vacant: 0
+  # 两人留守刻数。
+  held: 0
+  # 跨格次数。
+  walked: 0
+  # 玩家击杀次数。
+  slain: 0
+  # 无攻击者死亡次数。
+  environment: 0
+  # 队员倒地次数。
+  downed: 0
+  # 校验绿宝石后激活。
+  key: 0
+  # 左键机关。
+  tapped: 0
+  # 破坏任务。
+  mined: 0
+  # 放置任务。
+  built: 0
+  # 祭坛成功收取一份供品。
+  paid: 0
+  # 封印圈生效次数。
+  banished: 0
+  # 所有增援均已离场。
+  secured: 0
+# 含两端的方块坐标。
+regions:
+  # 出生点祭坛。
+  altar: [[203, 66, 203], [204, 68, 204]]
+  # 东侧投递区。
+  offering: [[207, 66, 202], [211, 66, 204]]
+  # 将两只增援守卫同时引入此处可以驱散它们。
+  circle: [[212, 66, 202], [215, 68, 204]]
+  # 东侧原有石墙。
+  passage: [[222, 66, 201], [225, 68, 203]]
+# 只在显式开门时保存原墙并挖空。
+doors:
+  # 关闭时恢复这一局自己的原始方块数据。
+  passage: original
+# 以下怪物全部来自开源 NeigeMobs。
+waves:
+  # 前两轮复用的守卫。
+  guard:
+    # 使用内置 NeigeMobs 提供者。
+    provider: neigemobs
+    # 定义 ID。
+    type: dungeon:echo_guard
+    # 显示名不参与归属判定。
+    name: 回声守卫
+    # 从安全候选点中抽取三个。
+    amount: 3
+    # 同轮不会重复使用出生点。
+    positions: [[200, 66, 204], [202, 66, 201], [212, 66, 204], [215, 66, 204]]
+  # 投递后出现混合增援。
+  relief:
+    # 两种怪物共享一轮进度。
+    packs:
+      # 普通守卫。
+      escort:
+        # 开源版提供者。
+        provider: neigemobs
+        # 与前两轮共用定义，累计计数。
+        type: dungeon:echo_guard
+        # 显示名。
+        name: 回声守卫
+        # 一只在圈内，一只在圈外。
+        positions: [[214, 66, 204], [211, 66, 204]]
+      # 首领。
+      captain:
+        # 开源版提供者。
+        provider: neigemobs
+        # 不受封印圈影响。
+        type: dungeon:echo_captain
+        # 显示名。
+        name: 执斧队长
+        # 队长位置。
+        positions: [[213, 66, 202]]
+# 只计数本局登记的怪物。
+entity-zones:
+  # 两名守卫同时到达后移除，移除不算击杀。
+  seal:
+    # 封印圈范围。
+    region: circle
+    # 只接受增援波次。
+    wave: relief
+    # 排除队长和未登记实体。
+    type: dungeon:echo_guard
+    # 至少两名。
+    minimum: 2
+    # 条件通过后再清除。
+    remove: true
+    # 只在本局完成投递后生效。
+    condition: "numbers.get('paid') == 1 && entityCounts.get('seal') >= 2"
+    # 记录封印次数。
+    actions: ["nd-add: banished 1", "nd-broadcast: 两名增援已被封印。"]
+# 必须用 nd-arm 依次启用。
+interactions:
+  # 领取绿宝石。
+  cache:
+    # 一次性宝箱。
+    type: chest
+    # 出生点旁。
+    at: [203, 66, 205]
+    # 普通绿宝石。
+    loot: EMERALD
+    # 一枚开锁，两枚投递。
+    amount: 3
+    # 启用地板机关。
+    actions: ["nd-arm: key", "tell: 主手拿绿宝石右击出生点脚下的錾制石砖。"]
+  # 右键原有地板。
+  key:
+    # 主手右击。
+    type: right
+    # 出生点地板。
+    at: [204, 65, 204]
+    # 期望原方块。
+    material: CHISELED_STONE_BRICKS
+    # 由 NeigeEngine 识别未改名的绿宝石。
+    item-condition:
+      # 限定材质。
+      material: EMERALD
+      # 排除改名物品。
+      components:
+        # 自定义名称组件。
+        'minecraft:custom_name':
+          # 要求不存在。
+          exists: false
+    # 主手至少一枚。
+    amount: 1
+    # 成功时扣一枚。
+    consume: true
+    # 祭坛需要至少一人。
+    condition: "areaCounts.get('altar') >= 1"
+    # 点亮下一格。
+    actions: ["nd-set: key 1", "nd-arm: tap", "tell: 左击东边相邻的石砖地板。"]
+  # 左键原有地板。
+  tap:
+    # 只认左击。
+    type: left
+    # 出生点东侧。
+    at: [205, 65, 204]
+    # 指定地图材料。
+    material: STONE_BRICKS
+    # 激活破坏目标。
+    actions: ["nd-set: tapped 1", "nd-arm: mine", "nd-broadcast: 凿开 205 66 205 的黑石砖。"]
+  # 拆掉台阶。
+  mine:
+    # 只放行这个位置的一次破坏。
+    type: break
+    # 黑石台边缘。
+    at: [205, 66, 205]
+    # 只允许普通建筑方块。
+    material: POLISHED_BLACKSTONE_BRICKS
+    # 发放放置材料。
+    actions: ["nd-set: mined 1", "nd-arm: supply", "nd-broadcast: 从第二只箱子取圆石。"]
+  # 放置材料宝箱。
+  supply:
+    # 全队一次。
+    type: chest
+    # 第二个位置。
+    at: [203, 66, 206]
+    # 普通圆石。
+    loot: COBBLESTONE
+    # 发一块。
+    amount: 1
+    # 激活放置。
+    actions: ["nd-arm: build", "tell: 在 206 66 204 放置圆石。"]
+  # 放置后恢复两处原貌。
+  build:
+    # 仅主手单格放置。
+    type: place
+    # 必须是空气。
+    at: [206, 66, 204]
+    # 校验实际放下的方块。
+    material: COBBLESTONE
+    # 校验放置时的手持物品。
+    item-condition:
+      # 必须手持圆石。
+      material: COBBLESTONE
+    # 复原并开启原有石墙。
+    actions: ["nd-restore: mine", "nd-restore: build", "nd-open: passage", "nd-set: built 1", "nd-broadcast: 向 209 66 204 附近投递两枚绿宝石。"]
+# 只接收本局成员实际丢出的实体。
+deliveries:
+  # 每局一次，首次落地后判定。
+  tribute:
+    # 投递范围。
+    region: offering
+    # 由 NeigeEngine 识别未改名的绿宝石。
+    item-condition:
+      # 限定材质。
+      material: EMERALD
+      # 排除改名物品。
+      components:
+        # 自定义名称组件。
+        'minecraft:custom_name':
+          # 要求不存在。
+          exists: false
+    # 同一掉落实体至少两枚。
+    amount: 2
+    # 前序完成后才允许消费。
+    condition: "numbers.get('built') == 1"
+    # 启动最后一波。
+    actions: ["nd-set: paid 1", "nd-wave: relief", "nd-broadcast: 消灭队长，将两名守卫引入封印圈或击败它们。"]
+# 收尾共用动作。
+groups:
+  # 先检查战斗进度，再复原石墙。
+  secure:
+    # 只执行一次。
+    target: instance
+    # 复原整段原墙。
+    actions: ["nd-close: passage", "nd-set: secured 1", "nd-broadcast: 石墙已复原，输入 /nd trigger seal 结束挑战。"]
+# 关卡触发器。
+events:
+  # 开局第一轮。
+  begin:
+    # 正式开场前生成守卫。
+    trigger: start
+    # 提示玩法。
+    actions: ["nd-wave: guard", "nd-broadcast: 击败两轮守卫。"]
+  # 统计真实队员击杀。
+  kills:
+    # 不含清除或环境伤害。
+    trigger: slay guard
+    # 每次均触发。
+    once: false
+    # 记录贡献。
+    actions: ["nd-add: slain 1"]
+  # 无攻击者的死亡。
+  nature:
+    # 本波所有死亡均检查。
+    trigger: death guard
+    # 每次均触发。
+    once: false
+    # 没有击杀玩家时仍可执行。
+    condition: "player == null && attackerId == '' && mobId == 'dungeon:echo_guard'"
+    # 不记入个人贡献。
+    actions: ["nd-add: environment 1"]
+  # 两轮使用同一份定义。
+  cleared:
+    # 仅全部死亡才触发。
+    trigger: clear guard
+    # 每次清完都触发。
+    once: false
+    # 检查当前轮次。
+    condition: "rounds.get('guard') == 1"
+    # 开启下一轮。
+    actions: ["nd-next: guard"]
+    # 两轮完成后领取材料。
+    else-actions: ["nd-arm: cache", "nd-broadcast: 开启出生点旁的宝箱。"]
+  # 双人到齐。
+  pair:
+    # 人数由不足转为达标。
+    trigger: reach altar
+    # 需要两名存活成员。
+    threshold: 2
+    # 可重复跨越。
+    once: false
+    # 记录次数。
+    actions: ["nd-add: gathered 1"]
+  # 持续守点。
+  hold:
+    # 每个满足的剧情刻。
+    trigger: stay altar
+    # 需要两名。
+    threshold: 2
+    # 持续采样。
+    once: false
+    # 计时。
+    actions: ["nd-add: held 1"]
+  # 祭坛空置。
+  leave:
+    # 由有人变成无人。
+    trigger: below altar
+    # 人数不足一人。
+    threshold: 1
+    # 每次都记录。
+    once: false
+    # 空置次数。
+    actions: ["nd-add: vacant 1"]
+  # 跨格移动。
+  walk:
+    # 目的格在祭坛范围内。
+    trigger: walk altar
+    # 每次都记录。
+    once: false
+    # 记录人数移动。
+    actions: ["nd-add: walked 1"]
+  # 倒地事件。
+  down:
+    # 尚可复活的成员死亡。
+    trigger: player-death
+    # 每次判断。
+    once: false
+    # 绑定实际死者。
+    condition: "victimId == player.getUniqueId().toString() && deathCause != null"
+    # 记录本局倒地次数。
+    actions: ["nd-add: downed 1"]
+  # 清除过守卫的路径。
+  drained:
+    # 混合波不再有任何登记实体。
+    trigger: drained relief
+    # 允许安全关门。
+    actions: ["nd-call: secure"]
+  # 全部击杀的路径。
+  clear:
+    # 混合波实际全灭。
+    trigger: clear relief
+    # 允许安全关门。
+    actions: ["nd-call: secure"]
+  # 玩家发起结算。
+  finish:
+    # 精确匹配 /nd trigger seal。
+    trigger: command seal
+    # 必须完成全部目标。
+    condition: "numbers.get('secured') == 1 && mobKills.get('dungeon:echo_captain') == 1"
+    # 有奖通关。
+    actions: ["nd-end: success"]

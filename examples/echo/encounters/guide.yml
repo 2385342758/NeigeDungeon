@@ -1,0 +1,90 @@
+# 使用回声石室的 64 区块原图。
+template: ruins
+# 单人或双人均可挑战。
+challenge:
+  # 最少人数。
+  min-players: 1
+  # 最多人数。
+  max-players: 2
+  # 挑战时限，单位秒。
+  timeout-seconds: 300
+  # 保留原出口 X，脚本负责通关。
+  finish-x: 259
+  # 出口 Y。
+  finish-y: 66
+  # 出口 Z。
+  finish-z: 207
+  # 通关时每人获得八点经验。
+  reward-actions: ["give-exp: 8"]
+# 走到出口不能跳过任务。
+finish-condition: "false"
+# 本局任务进度。
+numbers:
+  # 对话后为 1，击败守卫后为 2。
+  stage: 0
+# 仅向本局成员显示。
+displays:
+  # 引导员及头顶两行文字。
+  keeper:
+    # 安装开源引擎时优先显示投影。
+    provider: neigeengine
+    # 对应 NeigeEngine/gui/dungeon-guide.yml，缺失时使用原版文字。
+    gui: dungeon-guide
+    # 引导员脚下的坐标。
+    at: [201, 66, 202]
+    # 生成可右击的本局村民。
+    npc: true
+    # 第一行显示阶段，第二行用于交付。
+    content: "回声引路人  {number_stage}/2\n击败守卫后右击此行"
+# 引导员召出的守卫。
+waves:
+  # 每局一只。
+  guard:
+    # 使用开源版 NeigeMobs。
+    provider: neigemobs
+    # 独立的守卫定义。
+    type: dungeon:echo_guard
+    # 关卡内的显示名。
+    name: 回声守卫
+    # 出生点位于首间石室。
+    positions: [[200, 66, 204]]
+# 对话和交付由 NeigeItems Actions 处理。
+groups:
+  # 全队提示。
+  welcome:
+    # 对每名在场成员执行。
+    target: all
+    # 说明交互方式。
+    actions: ["tell: 右击回声引路人，接受守卫的试炼。"]
+# 只认可当前局和当前显示上的点击。
+events:
+  # 入场。
+  begin:
+    # 所有人到齐后显示。
+    trigger: start
+    # 显示引导员并提示成员。
+    actions: ["nd-show: keeper", "nd-call: welcome"]
+  # 接受试炼。
+  talk:
+    # 右击村民本体。
+    trigger: npc keeper
+    # 同队只会开启一轮。
+    condition: "numbers.get('stage') == 0"
+    # 刷新文字再生成守卫。
+    actions: ["nd-set: stage 1", "nd-refresh: keeper", "nd-wave: guard"]
+  # 成功击败守卫。
+  secured:
+    # 仅计对应波次的玩家击杀。
+    trigger: slay guard
+    # 校验上一阶段。
+    condition: "numbers.get('stage') == 1"
+    # 刷新并提示交付。
+    actions: ["nd-set: stage 2", "nd-refresh: keeper", "nd-broadcast: 右击引路人头顶第二行文字交付。"]
+  # 通过第二行交付。
+  finish:
+    # 从上往下按一开始计数。
+    trigger: touch keeper 2
+    # 进度不够时不消耗本次机会。
+    condition: "numbers.get('stage') == 2"
+    # 移除本局引导员，进入统一结算。
+    actions: ["nd-hide: keeper", "nd-end: success"]

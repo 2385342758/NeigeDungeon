@@ -1,0 +1,160 @@
+# 回声石室的双箱版本。
+template: ruins
+# 宝库的门票、复活与局内限制。
+policy:
+  # 每位成员分别持有指定 NeigeItems 身份的门票。
+  ticket:
+    # 菜单与缺票提示显示的票名。
+    name: 回声通行证
+    # 入场扣两张，可分散在多个储物格。
+    amount: 2
+    # 使用引擎的物品数据匹配，不依据外观。
+    item-condition:
+      # 匹配两版服务端上的自定义数据。
+      nbt:
+        # NeigeItems 物品 ID。
+        'NeigeItems`id': 'equals: echo-pass'
+  # 从有效成员中移除个人退场者，队友继续。
+  continue-on-leave: true
+  # 保留掉线者的席位两分钟。
+  reconnect-seconds: 120
+  # 每人最多自行复活三次。
+  revives: 3
+  # 全员倒下后十秒内可自救。
+  wipe-seconds: 10
+  # 优先在已激活的检查点复活。
+  revive-at: checkpoint
+  # 局内使用生存模式，退出后恢复。
+  game-mode: SURVIVAL
+  # 禁止使用传送物品。
+  blocked-items:
+    # 由 NeigeEngine 匹配禁止使用的物品。
+    item-condition:
+      # 禁止末影珍珠。
+      material: ENDER_PEARL
+  # 禁止发射雪球。
+  blocked-projectiles: [SNOWBALL]
+  # 禁用指定命令根，不拦截离本与恢复。
+  blocked-commands: [home, spawn]
+  # 使用 NeigeItems 在每次成功复活后提示本人。
+  revive-actions: ["tell: 已重新加入战斗。"]
+# 单人或双人挑战。
+challenge:
+  # 最少一人。
+  min-players: 1
+  # 最多两人。
+  max-players: 2
+  # 五分钟限时。
+  timeout-seconds: 300
+  # 旧出口横坐标。
+  finish-x: 259
+  # 旧出口高度。
+  finish-y: 66
+  # 旧出口纵坐标。
+  finish-z: 207
+  # 仅向仍在场且存活的队员发奖。
+  reward-actions: ["give-exp: 9"]
+# 仅用结局口令结束。
+finish-condition: "false"
+# 本局共享进度。
+numbers:
+  # 原箱成功领取次数。
+  opened: 0
+  # 有效投递次数。
+  paid: 0
+  # 投递后队员集结次数。
+  gathered: 0
+# 队伍检查点。
+checkpoints:
+  # 祭坛西侧安全格。
+  shrine: [208, 66, 204]
+# 任务区域。
+regions:
+  # 投递区。
+  offering: [[207, 66, 202], [211, 66, 204]]
+  # 队伍集结区。
+  altar: [[207, 66, 203], [209, 68, 204]]
+# 开源 NeigeMobs 守卫。
+waves:
+  # 祭坛守卫。
+  guard:
+    # 使用开源版提供者。
+    provider: neigemobs
+    # 匹配已注册定义。
+    type: dungeon:echo_guard
+    # 守卫名称。
+    name: 回声守卫
+    # 使用原地图安全格。
+    positions: [[215, 66, 204]]
+# 地图存档内已有的双箱。
+interactions:
+  # 一处声明保护两个半箱。
+  relic:
+    # 原版窗口中左击一件物品领取整箱。
+    type: container
+    # 任选一半作为锚点。
+    at: [203, 66, 205]
+    # 要求原图普通箱子。
+    material: CHEST
+    # 仅限本局使用。
+    local: true
+    # 满包或提前关闭不会执行。
+    actions: ["nd-add: opened 1", "nd-broadcast: 向祭坛投出本局箱内的两枚绿宝石。"]
+# 任务物品的实体投递。
+deliveries:
+  # 祭品只收一次。
+  tribute:
+    # 判定落地区域。
+    region: offering
+    # 仅认该箱且局号相同。
+    source: relic
+    # 独立检查实际物品。
+    item-condition:
+      # 只认绿宝石。
+      material: EMERALD
+    # 只收两枚。
+    amount: 2
+    # 先检查开箱进度。
+    condition: "numbers.get('opened') == 1"
+    # 保存全队复活点。
+    actions: ["nd-add: paid 1", "nd-checkpoint: shrine", "nd-broadcast: 激活祭坛。击败守卫后到祭坛集合并输入 /nd trigger finish。"]
+# 关卡事件与 NeigeItems 动作。
+events:
+  # 开局加载既有箱子和守卫。
+  begin:
+    # 全员成功入场时触发。
+    trigger: start
+    # 引导领取物品。
+    actions: ["nd-arm: relic", "nd-wave: guard", "nd-broadcast: 打开出生点旁的双箱并左击物品。"]
+  # 队员齐聚后发出提示。
+  gather:
+    # 有效名册都在祭坛。
+    trigger: gather altar
+    # 支持离开后再次集合。
+    once: false
+    # 记录次数。
+    actions: ["nd-add: gathered 1"]
+  # 可在激活祭坛后切换为优先原地复活。
+  field:
+    # 关卡口令。
+    trigger: command field
+    # 已完成投递。
+    condition: "numbers.get('paid') == 1"
+    # 原位不安全时仍回祭坛。
+    actions: ["nd-revive-at: death"]
+  # 清掉守卫后幸存者可救援全队一次。
+  rescue:
+    # 须由幸存者手动请求。
+    trigger: command rescue
+    # 仅在完成祭坛任务与守卫战后开放。
+    condition: "numbers.get('paid') == 1 && cleared.contains('guard')"
+    # 本次救援回到祭坛，不占个人次数。
+    actions: ["nd-revive-at: checkpoint", "nd-revive: all"]
+  # 检查剩余成员与所有目标。
+  finish:
+    # 结算口令。
+    trigger: command finish
+    # 要求祭坛已激活且守卫已击败。
+    condition: "numbers.get('paid') == 1 && cleared.contains('guard') && numbers.get('gathered') > 0 && areaCounts.get('altar') == memberCount"
+    # 正式通关。
+    actions: ["nd-end: success"]

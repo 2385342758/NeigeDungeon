@@ -1,0 +1,24 @@
+# 使用 dungeons/demo.yml 的石砖平台，执行 /nd s demo 进入。
+template: demo
+# 从入口向东走八格即可通关。
+challenge:
+  # 最少入场人数，1 允许单人开本。
+  min-players: 1
+  # 最多入场人数，含队长。
+  max-players: 4
+  # 全员到齐后的挑战时限，每秒按 20 个服务端刻计算。
+  timeout-seconds: 120
+  # 终点的脚部方块横坐标。
+  finish-x: 8
+  # 终点的脚部方块高度。
+  finish-y: 65
+  # 终点的脚部方块纵坐标。
+  finish-z: 0
+  # 每位成员通关时获得的原版经验点数。
+  reward-experience: 5
+  # 逐人执行的 NeigeItems Actions，空列表只发放上方的经验。
+  reward-actions: []
+  # 需要额外奖励时可将上一行替换为下面的动作。
+  # reward-actions:
+  #   - 'tell-or-print: &a已到达终点，额外获得 2 点经验。'
+  #   - 'give-exp: 2'

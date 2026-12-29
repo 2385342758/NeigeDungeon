@@ -1,0 +1,192 @@
+# 回声石室的守点玩法，直接复用原有地形。
+template: ruins
+# 开本前校验，省略时按各项默认值开本。
+parameters:
+  # 可选地图，同布局的其他地图可在此加入。
+  map:
+    # 仅允许已校验的地图 ID。
+    type: enum
+    # 允许使用的地图。
+    values: [ruins]
+    # 默认地形。
+    default: ruins
+  # 困难模式额外召唤一只精英。
+  difficulty:
+    # 枚举字符串。
+    type: enum
+    # 可选择的难度。
+    values: [normal, hard]
+    # 默认普通难度。
+    default: normal
+  # 最少守住几轮。
+  rounds:
+    # 有范围的整数。
+    type: integer
+    # 至少一轮。
+    min: 1
+    # 最多六轮。
+    max: 6
+    # 默认守三轮。
+    default: 3
+  # 演练模式不发奖。
+  practice:
+    # 布尔开关。
+    type: boolean
+    # 默认正常结算。
+    default: false
+# 回声守卫试炼规则。
+challenge:
+  # 可单人挑战。
+  min-players: 1
+  # 最多两人。
+  max-players: 2
+  # 每局限时两分钟。
+  timeout-seconds: 120
+  # 东侧出口 X。
+  finish-x: 259
+  # 东侧出口 Y。
+  finish-y: 66
+  # 东侧出口 Z。
+  finish-z: 207
+  # 按本次难度发放经验。
+  reward-actions:
+    # 困难模式的奖励条件。
+    - condition: "startParams.get('difficulty') == 'hard'"
+      # 困难通关奖励。
+      actions: ["give-exp: 12"]
+      # 普通通关奖励。
+      deny: ["give-exp: 6"]
+# 禁止通过出口绕过守点目标，仅由脚本决定胜负。
+finish-condition: "false"
+# 每局独立计数。
+numbers:
+  # 本轮在场人数。
+  holders: 0
+  # 已完成轮数。
+  rounds: 0
+# 两个区域有交集，站在重叠处只算一人。
+regions:
+  # 西侧祭坛。
+  west: [[201, 66, 201], [204, 68, 205]]
+  # 东侧祭坛。
+  east: [[204, 66, 201], [207, 68, 205]]
+# 守卫和精英分别记账。
+waves:
+  # 每局都出现的守卫。
+  guard:
+    # 近战怪物。
+    type: HUSK
+    # 怪物名称。
+    name: 回声守卫
+    # 初始生命。
+    health: 20
+    # 大厅内的出生点。
+    positions: [[200, 66, 204]]
+  # 仅困难模式出现。
+  elite:
+    # 持斧精英。
+    type: VINDICATOR
+    # 怪物名称。
+    name: 石室执斧者
+    # 初始生命。
+    health: 40
+    # 大厅另一侧。
+    positions: [[215, 66, 205]]
+# 全队入场后启动。
+events:
+  # 整局只初始化一次。
+  begin:
+    # 地图交付且成员到齐。
+    trigger: start
+    # 先说明玩法，再启动独立计时。
+    actions:
+      - "nd-call: welcome"
+      - "nd-call: prepare"
+# 命名动作组。
+groups:
+  # 每个存活成员收到一次说明。
+  welcome:
+    # 逐人派发。
+    target: all
+    # 当前玩家可见的消息。
+    actions:
+      - "tell: 守住出生处的祭坛，击败全部守卫。每五秒检查一次，至少留守一人。"
+  # 只创建一份波次和一条循环任务。
+  prepare:
+    # 不借用玩家身份。
+    target: instance
+    # 初始刷怪和守点循环。
+    actions:
+      - "nd-wave: guard"
+      - "nd-call: difficulty"
+      - "nd-timeline: defense"
+  # 按冻结的难度选择分支。
+  difficulty:
+    # 困难模式才有精英。
+    condition: "startParams.get('difficulty') == 'hard'"
+    # 追加精英。
+    actions:
+      - "nd-wave: elite"
+    # 普通模式只需击败守卫。
+    else-actions:
+      - "nd-broadcast: 本轮只有一名守卫。"
+  # 每次重新计算在场人数。
+  count:
+    # 两个祭坛取并集。
+    target: region west,east
+    # 每个合格目标调用一次。
+    actions:
+      - "nd-add: holders 1"
+      - "nd-call: remind"
+  # 只通知当前留守者。
+  remind:
+    # 没有玩家时跳过。
+    target: self
+    # 留守反馈。
+    actions:
+      - "tell: 你守住了本轮祭坛。"
+  # 在整局上下文检查本轮结果。
+  defend:
+    # 祭坛至少有一人。
+    condition: "numbers.get('holders') > 0"
+    # 更新后由下一组读取最新轮数。
+    actions:
+      - "nd-add: rounds 1"
+      - "nd-call: goal"
+    # 无人留守，立即失败。
+    else-actions:
+      - "nd-end: failure"
+  # 所有条件依次通过才能胜利。
+  goal:
+    # 轮数以及两组怪物的状态。
+    condition:
+      - "numbers.get('rounds') >= startParams.get('rounds')"
+      - "cleared.contains('guard')"
+      - "startParams.get('difficulty') != 'hard' || cleared.contains('elite')"
+    # 达标后停止循环并选择结局。
+    actions:
+      - "nd-stop: defense"
+      - "nd-call: victory"
+  # 演练保留通关结果，跳过奖励。
+  victory:
+    # 本局是否演练。
+    condition: "startParams.get('practice') == true"
+    # 演练成功。
+    actions:
+      - "nd-end: no-reward"
+    # 正式通关。
+    else-actions:
+      - "nd-end: success"
+# 每个副本独立计时。
+timelines:
+  # 守点检查。
+  defense:
+    # 每个时间键独立重复。
+    cycle: true
+    # 每一百个剧情刻执行一次。
+    '100':
+      # 整局清零、逐人计数、整局裁定。
+      actions:
+        - "nd-set: holders 0"
+        - "nd-call: count"
+        - "nd-call: defend"

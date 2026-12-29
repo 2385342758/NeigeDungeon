@@ -1,0 +1,46 @@
+# 引导员世界投影定义，供开源版 NeigeEngine 加载。
+id: dungeon-guide
+# 投影标题。
+title: 回声石室
+# 画布宽度。
+width: 110
+# 每行单独锚定到可点击位置。
+height: 10
+# 透明背景。
+background-color: 0
+# 各投影的文字独立更新。
+variables:
+  # 当前行的文字。
+  line: ""
+# 每行使用相同的组件。
+components:
+  # 以点击位置为中心的暗色衬底。
+  strip:
+    # 纯色矩形。
+    type: color
+    # 水平左边距。
+    x: -46
+    # 垂直上边距。
+    y: -6
+    # 适配两条示例文字。
+    width: 92
+    # 高度小于近距离行间距。
+    height: 12
+    # 半透明黑色。
+    color: 1610612736
+  # 金色标题。
+  title:
+    # 文本标签。
+    type: label
+    # 横向起点。
+    x: -39
+    # 纵向起点。
+    y: -4
+    # 文本宽度。
+    width: 104
+    # 文本高度。
+    height: 10
+    # 当前行文字。
+    text: "<line>"
+    # 金色。
+    color: -10688

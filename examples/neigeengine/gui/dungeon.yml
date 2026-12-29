@@ -1,0 +1,60 @@
+# NeigeEngine 界面标识，用 /neigeengine open dungeon 打开。
+id: dungeon
+# 界面标题。
+title: "回声石室"
+# 面板宽度。
+width: 224
+# 面板高度。
+height: 110
+# 深色背景。
+background-color: -15392729
+# 服务端按钮仅提交固定的玩家命令。
+components:
+  # 打开服务端组队界面。
+  party:
+    # 普通按钮。
+    type: button
+    # 左边距。
+    x: 16
+    # 上边距。
+    y: 18
+    # 按钮宽。
+    width: 192
+    # 按钮高。
+    height: 30
+    # 默认底色。
+    color: -16748954
+    # 悬停底色。
+    hover-color: -16743304
+    # 按钮文字。
+    text: "组队与选择副本"
+    # 点击触发动作。
+    actions:
+      # 使用 NeigeItems 的服务端动作。
+      server:
+        # 以当前玩家权限打开菜单。
+        click: "command: nd menu"
+  # 查询本局。
+  progress:
+    # 普通按钮。
+    type: button
+    # 左边距。
+    x: 16
+    # 上边距。
+    y: 60
+    # 按钮宽。
+    width: 192
+    # 按钮高。
+    height: 30
+    # 默认底色。
+    color: -16748954
+    # 悬停底色。
+    hover-color: -16743304
+    # 按钮文字。
+    text: "查询排队与复活次数"
+    # 点击触发动作。
+    actions:
+      # 由服务端解释固定指令。
+      server:
+        # 仅查询当前玩家。
+        click: "command: nd status"
