@@ -2,6 +2,10 @@
 
 See the [1.0.0 release note](../../migrations/1.0.0.md) and [version index](../../../../../server-plugin/src/main/resources/migrations/index.yml). The first public release requires no manual migration. Check the [supported build](compatibility-1201.md) and dependencies first.
 
+## Encounter scripts in 1.0.1
+
+[No manual migration is required](../../migrations/1.0.1.md). The full NeigeItems 1.22.3 plugin provides Nashorn 15.11.10. No separate installation is needed. After restarting, play an existing scripted encounter on a test server and check script effects, settlement and return.
+
 ## Replace a JAR
 
 1. Pause new starts and let players finish or leave. Use `/nd list` to distinguish runs, queued requests and idle reserves. Finish returns and audit uncertain rewards by instance ID.

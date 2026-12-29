@@ -7,7 +7,9 @@ python3 .github/scripts/prepare-platforms.py
 bash gradlew buildBoth
 ```
 
-The script verifies SHA-256 digests of Paper, Mojang and plugin downloads. Paperclip runs in patch-only mode without launching a server. Inputs default to `platforms/`. Use `-Pplatform_root=path` for an equivalent directory. Gradle resolves NeigeItems API 1.22.2 and Colonel Common 1.0.13. The script prepares NeigeEngine 1.10.0, NeigeMobs 1.3.0 and PlaceholderAPI 2.11.6. Install full runtime plugins separately.
+The script verifies SHA-256 digests of Paper, Mojang and plugin downloads. Paperclip runs in patch-only mode without launching a server. Inputs default to `platforms/`. Use `-Pplatform_root=path` for an equivalent directory. Gradle resolves NeigeItems API 1.22.3 and Colonel Common 1.0.13. The script prepares NeigeEngine 1.10.0, NeigeMobs 1.3.0 and PlaceholderAPI 2.11.6. Install full runtime plugins separately.
+
+Both Paper versions use the NeigeItems hook for admission conditions and encounter scripts. The full NeigeItems 1.22.3 plugin supplies the Nashorn 15.11.10 fork. There is no separate Nashorn dependency to install or bundle.
 
 | Directory | Contents |
 | --- | --- |
@@ -17,7 +19,7 @@ The script verifies SHA-256 digests of Paper, Mojang and plugin downloads. Paper
 | `server-plugin/src/modern/` | Paper 26.3 adapter targeting Java 25 |
 | `examples/` | Encounter files, integrations and versioned terrain |
 
-`build1201` builds 1.20.1, `buildAll` builds 26.3 and `buildBoth` builds both. The outputs are `server-1201/build/libs/NeigeDungeon-paper-1.20.1-1.0.0.jar` and `server-plugin/build/libs/NeigeDungeon-paper-26.3-1.0.0.jar`. Both bundle Colonel Common and multiple-string-searcher. [package.sh](../../../../../.github/scripts/package.sh) creates the [release files](compatibility-1201.md).
+`build1201` builds 1.20.1, `buildAll` builds 26.3 and `buildBoth` builds both. The outputs are `server-1201/build/libs/NeigeDungeon-paper-1.20.1-1.0.1.jar` and `server-plugin/build/libs/NeigeDungeon-paper-26.3-1.0.1.jar`. Both bundle Colonel Common and multiple-string-searcher. [package.sh](../../../../../.github/scripts/package.sh) creates the [release files](compatibility-1201.md).
 
 ## Documentation site
 

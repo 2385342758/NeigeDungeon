@@ -1,5 +1,7 @@
 # 剧情与战斗 / Encounters
 
+- 两版都由 NeigeItems 1.22.3 提供改版 Nashorn 15.11.10，无需另装脚本引擎。检查 `server-plugin:integration.neigeitems.ReloadCompiler#standby` 和 `server-plugin:integration.neigeitems.ReloadCompiler#bind`，脚本库仍在主线程初始化。Verify both branches after reload and confirm a failed reload keeps the active rules.
+
 [回声石室](../../../../docs/encounters.md) / [Echo Chamber](../../../../docs/i18n/en/docusaurus-plugin-content-docs/current/encounters.md) · [参数与脚本](../../../../docs/flow.md) / [Parameters and scripts](../../../../docs/i18n/en/docusaurus-plugin-content-docs/current/flow.md) · [战斗与机关](../../../../docs/combat.md) / [Combat and devices](../../../../docs/i18n/en/docusaurus-plugin-content-docs/current/combat.md) · [公开组队、引导与扩展](../../../../docs/extensions.md) / [Recruitment and displays](../../../../docs/i18n/en/docusaurus-plugin-content-docs/current/extensions.md)
 
 - 从可玩的最小关卡开始。Use [Beacon Trial](../../../../server-plugin/src/main/resources/encounters/zenith.yml) for a checkpoint, help command and gated finish. Use [Echo Chamber](../../../../examples/echo/encounters/echo.yml) for a full progression. List prerequisites, state changes, actor and terminal condition before editing the YAML. Check `server-plugin:runtime.encounter.EncounterPlan` for accepted keys and references.

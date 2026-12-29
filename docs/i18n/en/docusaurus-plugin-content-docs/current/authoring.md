@@ -4,6 +4,8 @@ An encounter is the unit of publication. [Edit](studio.md) one draft per underly
 
 ## NeigeMobs
 
+This example uses NeigeMobs 1.3.1, NeigeItems 1.22.3 and a configured MySQLSaferModified plugin on the same Paper server.
+
 Install the [guard](../../../../../examples/neigemobs/mobs/echo-guard.yml) in `plugins/NeigeMobs/mobs/` and verify its full ID. In `waves.guard` of the [echo encounter](../../../../../examples/echo/encounters/echo.yml), keep the positions and name. Replace the vanilla type and remove `health` to inherit the provider's settings.
 
 ```yaml

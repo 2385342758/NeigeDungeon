@@ -6,7 +6,7 @@
 
 ## 组队界面
 
-`/nd menu` 和 `/nd team menu` 只打开开源 NeigeEngine 的组队界面。服务端安装对应版本的开源 NeigeEngine 1.10.0、NeigeItems 和 MySQLSaferModified，玩家安装匹配的 Forge 或 NeoForge 引擎 Mod。经过代理时按引擎说明配置转发。
+`/nd menu` 和 `/nd team menu` 只打开开源 NeigeEngine 的组队界面。以 NeigeEngine 1.10.1 为例，服务端安装对应版本的引擎、NeigeItems 1.22.3 和 MySQLSaferModified，玩家安装匹配的 Forge 或 NeoForge 引擎 Mod。经过代理时按引擎说明配置转发。
 
 首次启用时，若引擎尚未注册 `neigedungeon-party` 且同名文件不存在，插件会安装[内置布局](../server-plugin/src/main/resources/neigeengine/neigedungeon-party.yml)到 `plugins/NeigeEngine/gui/neigedungeon-party.yml` 并刷新界面定义。修改布局后执行 `/neigeengine reload`。通过 `/nd menu` 打开才能绑定玩家和队伍快照。没有可用的引擎连接时，按 `config.yml` 的 `actions.menu-unavailable` 提示使用 `/nd team help` 和 `/nd start 玩法名`。
 

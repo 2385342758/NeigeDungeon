@@ -2,6 +2,10 @@
 
 [1.0.0 首次发行说明](../server-plugin/src/main/resources/migrations/1.0.0.md)和[版本索引](../server-plugin/src/main/resources/migrations/index.yml)随插件提供。首次安装无需手动迁移。先核对[对应构建](compatibility-1201.md)和所有前置。
 
+## 1.0.1 的关卡脚本
+
+[无需手动迁移](../server-plugin/src/main/resources/migrations/1.0.1.md)。使用 NeigeItems 1.22.3 完整插件提供的 Nashorn 15.11.10，无需另装脚本引擎。重启后在测试服运行已有脚本关卡，核对脚本效果、结算和返程。
+
 ## 更换插件包
 
 1. 暂停新开本，通知玩家完成或离开。用 `/nd list` 区分活跃局、排队和空闲预备世界。让玩家完成返程，未确认的奖励先按局号核对。

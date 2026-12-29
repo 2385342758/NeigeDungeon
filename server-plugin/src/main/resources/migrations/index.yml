@@ -6,3 +6,11 @@ initial-release:
   summary: "按 Paper 构建选择对应的服务端插件。首次安装无需手动迁移。"
   # 首次安装无需手动调整配置。
   critical: false
+# 关卡脚本沿用 NeigeItems 提供的 Nashorn。
+script-engine:
+  # 本条说明对应的插件版本。
+  version: "1.0.1"
+  # 说明关卡脚本使用的前置插件。
+  summary: "关卡脚本对齐 NeigeItems 1.22.3。使用完整插件即可，无需手动迁移。"
+  # 不改写副本地图或关卡配置。
+  critical: false

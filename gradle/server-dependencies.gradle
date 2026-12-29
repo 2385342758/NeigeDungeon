@@ -23,7 +23,7 @@ configurations {
 dependencies {
     colonel 'pers.neige.colonel:colonel-common:1.0.13'
     colonel 'org.neosearch.stringsearcher:multiple-string-searcher:0.1.1'
-    compileOnly 'pers.neige.neigeitems:NeigeItems:1.22.2'
+    compileOnly 'pers.neige.neigeitems:NeigeItems:1.22.3'
     compileOnly files(serverJar, engine, mobs, papi)
     compileOnly fileTree(dir: new File(paper, 'libraries'), include: '**/*.jar')
 }

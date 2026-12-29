@@ -83,7 +83,7 @@ displays:
 
 ## NeigeMobs 波次
 
-在同版 Paper 安装开源 NeigeMobs 1.3.0 和它所需的 NeigeItems、已就绪的 MySQLSaferModified。将[示例守卫](../examples/neigemobs/mobs/echo-guard.yml)放进 `plugins/NeigeMobs/mobs/`，确认定义已生效。修改[回声石室](../examples/echo/encounters/echo.yml)的 `waves.guard`，保留原有 `name`、`positions`，删去该波的 `health`，将 `type` 替换成下面两项。首领可以继续走原版。
+本例在同版 Paper 上使用开源 NeigeMobs 1.3.1、NeigeItems 1.22.3 和已就绪的 MySQLSaferModified。将[示例守卫](../examples/neigemobs/mobs/echo-guard.yml)放进 `plugins/NeigeMobs/mobs/`，确认定义已生效。修改[回声石室](../examples/echo/encounters/echo.yml)的 `waves.guard`，保留原有 `name`、`positions`，删去该波的 `health`，将 `type` 替换成下面两项。首领可以继续走原版。
 
 ```yaml
 # 由 NeigeMobs 创建实体。

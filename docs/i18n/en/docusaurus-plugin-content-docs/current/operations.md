@@ -4,6 +4,8 @@
 
 Use `/nd menu` or `/nd team menu` with the matching NeigeEngine client mod. If the engine has neither an active `neigedungeon-party` definition nor a file of that name, NeigeDungeon installs its [layout](../../../../../server-plugin/src/main/resources/neigeengine/neigedungeon-party.yml) into `plugins/NeigeEngine/gui/`. After editing the layout, run `/neigeengine reload`. Open through `/nd menu` to bind the party and player session. Without a usable connection, `actions.menu-unavailable` suggests commands.
 
+This example uses NeigeEngine 1.10.1, NeigeItems 1.22.3 and MySQLSaferModified on the backend.
+
 ![The party selection screen in NeigeEngine](../../../../images/party.png)
 
 Each page lists four entries. Leaders review applications and members, then check the [proposal parameters](../../../../images/party-confirm.png) before confirming. Each button is consumed once. The backend checks the session, permissions, party and challenge again on the next tick. Reopen stale screens. See [recruitment](extensions.md) for the command equivalents. Use `/nd chat <text>` for party chat. Direct damage and projectiles between party members are blocked inside the instance.
